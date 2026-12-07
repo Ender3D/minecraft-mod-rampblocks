@@ -1,0 +1,141 @@
+package com.ndrsbox.rampblocks.client.render;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
+import net.minecraft.client.renderer.special.NoDataSpecialModelRenderer;
+import net.minecraft.client.renderer.special.SpecialModelRenderer;
+import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import org.joml.Matrix4f;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class RampSpecialItemRenderer implements NoDataSpecialModelRenderer {
+
+    @Override
+    public void getExtents(java.util.function.Consumer<org.joml.Vector3fc> output) {
+        output.accept(new org.joml.Vector3f(0, 0, 0));
+        output.accept(new org.joml.Vector3f(1, 1, 1));
+    }
+
+    private final Block baseBlock;
+
+    public RampSpecialItemRenderer(Block baseBlock) {
+        this.baseBlock = baseBlock;
+    }
+
+    @Override
+    public void submit(PoseStack poseStack, SubmitNodeCollector collector, int light, int overlay, boolean hasFoil, int outlineColor) {
+        RandomSource random = RandomSource.create(42L);
+        BlockState baseState = this.baseBlock.defaultBlockState();
+        BlockStateModel baseModel = Minecraft.getInstance()
+                .getModelManager()
+                .getBlockStateModelSet()
+                .get(baseState);
+
+        TextureAtlasSprite top = getSprite(baseModel, Direction.UP, random);
+        TextureAtlasSprite bottom = getSprite(baseModel, Direction.DOWN, random);
+        TextureAtlasSprite side = getSprite(baseModel, Direction.NORTH, random);
+
+        collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(TextureAtlas.LOCATION_BLOCKS), (pose, consumer) -> {
+            Matrix4f mat = pose.pose();
+
+            // 1. Sloped top face (rises from Z=0,Y=0 to Z=1,Y=1)
+            quad(consumer, mat, top, light, overlay,
+                    0, 1, 1,   0, 0,
+                    0, 0, 0,   0, 1,
+                    1, 0, 0,   1, 1,
+                    1, 1, 1,   1, 0,
+                    0f, 0.707f, -0.707f);
+
+            // 2. Bottom base face (Y=0)
+            quad(consumer, mat, bottom, light, overlay,
+                    0, 0, 1,   0, 1,
+                    1, 0, 1,   1, 1,
+                    1, 0, 0,   1, 0,
+                    0, 0, 0,   0, 0,
+                    0f, -1f, 0f);
+
+            // 3. Back wall (Z=1)
+            quad(consumer, mat, side, light, overlay,
+                    1, 1, 1,   0, 0,
+                    1, 0, 1,   0, 1,
+                    0, 0, 1,   1, 1,
+                    0, 1, 1,   1, 0,
+                    0f, 0f, 1f);
+
+            // 4. West triangular side (X=0)
+            quad(consumer, mat, side, light, overlay,
+                    0, 1, 1,   1, 0,
+                    0, 0, 1,   1, 1,
+                    0, 0, 0,   0, 1,
+                    0, 0, 0,   0, 1,
+                    -1f, 0f, 0f);
+
+            // 5. East triangular side (X=1)
+            quad(consumer, mat, side, light, overlay,
+                    1, 1, 1,   0, 0,
+                    1, 0, 0,   1, 1,
+                    1, 0, 1,   0, 1,
+                    1, 0, 1,   0, 1,
+                    1f, 0f, 0f);
+        });
+    }
+
+    private static void quad(
+            VertexConsumer c, Matrix4f mat, TextureAtlasSprite sprite, int light, int overlay,
+            float x0, float y0, float z0, float u0, float v0,
+            float x1, float y1, float z1, float u1, float v1,
+            float x2, float y2, float z2, float u2, float v2,
+            float x3, float y3, float z3, float u3, float v3,
+            float nx, float ny, float nz
+    ) {
+        c.addVertex(mat, x0, y0, z0).setColor(-1).setUv(sprite.getU(u0), sprite.getV(v0)).setOverlay(overlay).setLight(light).setNormal(nx, ny, nz);
+        c.addVertex(mat, x1, y1, z1).setColor(-1).setUv(sprite.getU(u1), sprite.getV(v1)).setOverlay(overlay).setLight(light).setNormal(nx, ny, nz);
+        c.addVertex(mat, x2, y2, z2).setColor(-1).setUv(sprite.getU(u2), sprite.getV(v2)).setOverlay(overlay).setLight(light).setNormal(nx, ny, nz);
+        c.addVertex(mat, x3, y3, z3).setColor(-1).setUv(sprite.getU(u3), sprite.getV(v3)).setOverlay(overlay).setLight(light).setNormal(nx, ny, nz);
+    }
+
+    private static TextureAtlasSprite getSprite(BlockStateModel model, Direction dir, RandomSource random) {
+        List<BlockStateModelPart> parts = new ArrayList<>();
+        model.collectParts(random, parts);
+        for (BlockStateModelPart part : parts) {
+            var quads = part.getQuads(dir);
+            if (!quads.isEmpty()) {
+                return quads.getFirst().materialInfo().sprite();
+            }
+        }
+        return model.particleMaterial().sprite();
+    }
+
+    public record Unbaked(Identifier blockId) implements SpecialModelRenderer.Unbaked<Void> {
+        public static final MapCodec<Unbaked> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+                Identifier.CODEC.fieldOf("block").forGetter(Unbaked::blockId)
+        ).apply(instance, Unbaked::new));
+
+        @Override
+        public MapCodec<Unbaked> type() {
+            return MAP_CODEC;
+        }
+
+        @Override
+        public SpecialModelRenderer<Void> bake(BakingContext context) {
+            return new RampSpecialItemRenderer(BuiltInRegistries.BLOCK.getValue(this.blockId));
+        }
+    }
+
+}

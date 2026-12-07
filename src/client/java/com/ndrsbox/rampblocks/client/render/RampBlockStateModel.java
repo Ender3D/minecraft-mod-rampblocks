@@ -1,0 +1,99 @@
+package com.ndrsbox.rampblocks.client.render;
+
+import net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter;
+import net.fabricmc.fabric.api.client.renderer.v1.model.FabricBlockStateModel;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Predicate;
+
+public class RampBlockStateModel implements BlockStateModel, FabricBlockStateModel {
+    private final Block baseBlock;
+
+    public RampBlockStateModel(Block baseBlock) {
+        this.baseBlock = baseBlock;
+    }
+
+    @Override
+    public void emitQuads(
+            QuadEmitter emitter,
+            BlockAndTintGetter blockView,
+            BlockPos pos,
+            BlockState state,
+            RandomSource random,
+            Predicate<@Nullable Direction> cullTest
+    ) {
+        BlockState baseState = this.baseBlock.defaultBlockState();
+        BlockStateModel baseModel = Minecraft.getInstance()
+                .getModelManager()
+                .getBlockStateModelSet()
+                .get(baseState);
+
+        TextureAtlasSprite topSprite = getSpriteForFace(baseModel, Direction.UP, random);
+        TextureAtlasSprite bottomSprite = getSpriteForFace(baseModel, Direction.DOWN, random);
+        TextureAtlasSprite sideSprite = getSpriteForFace(baseModel, Direction.NORTH, random);
+
+        int tintIndex = (this.baseBlock == Blocks.GRASS_BLOCK) ? 0 : -1;
+
+        RampMeshBuilder.emitRamp(
+                emitter,
+                state.getValue(StairBlock.FACING),
+                state.getValue(StairBlock.HALF),
+                state.getValue(StairBlock.SHAPE),
+                topSprite,
+                bottomSprite,
+                sideSprite,
+                tintIndex
+        );
+    }
+
+    private TextureAtlasSprite getSpriteForFace(BlockStateModel model, Direction dir, RandomSource random) {
+        List<BlockStateModelPart> parts = new ArrayList<>();
+        model.collectParts(random, parts);
+        for (BlockStateModelPart part : parts) {
+            var quads = part.getQuads(dir);
+            if (!quads.isEmpty()) {
+                return quads.getFirst().materialInfo().sprite();
+            }
+        }
+        return model.particleMaterial().sprite();
+    }
+
+    @Override
+    public void collectParts(RandomSource random, List<BlockStateModelPart> parts) {
+        // Handled dynamically via emitQuads
+    }
+
+    @Override
+    public Material.Baked particleMaterial() {
+        return Minecraft.getInstance()
+                .getModelManager()
+                .getBlockStateModelSet()
+                .get(this.baseBlock.defaultBlockState())
+                .particleMaterial();
+    }
+
+    @Override
+    public int materialFlags() {
+        return Minecraft.getInstance()
+                .getModelManager()
+                .getBlockStateModelSet()
+                .get(this.baseBlock.defaultBlockState())
+                .materialFlags();
+    }
+
+}

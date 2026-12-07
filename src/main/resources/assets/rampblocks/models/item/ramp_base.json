@@ -1,0 +1,58 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "from": [ 0, 0, -3.3137 ],
+      "to": [ 16, 8, 19.3137 ],
+      "rotation": { "origin": [ 8, 8, 8 ], "axis": "x", "angle": -45 },
+      "faces": {
+        "up":   { "uv": [ 0, 0, 16, 16 ], "texture": "#top" },
+        "east": { "texture": "#side" },
+        "west": { "texture": "#side" }
+      }
+    },
+    {
+      "from": [ 0, 0, 0 ],
+      "to": [ 16, 0.1, 16 ],
+      "faces": {
+        "down": { "texture": "#bottom" }
+      }
+    },
+    {
+      "from": [ 0, 0, 4 ],
+      "to": [ 16, 4, 16 ],
+      "faces": {
+        "east":  { "texture": "#side" },
+        "south": { "texture": "#side" },
+        "west":  { "texture": "#side" }
+      }
+    },
+    {
+      "from": [ 0, 4, 8 ],
+      "to": [ 16, 8, 16 ],
+      "faces": {
+        "east":  { "texture": "#side" },
+        "south": { "texture": "#side" },
+        "west":  { "texture": "#side" }
+      }
+    },
+    {
+      "from": [ 0, 8, 12 ],
+      "to": [ 16, 12, 16 ],
+      "faces": {
+        "east":  { "texture": "#side" },
+        "south": { "texture": "#side" },
+        "west":  { "texture": "#side" }
+      }
+    },
+    {
+      "from": [ 0, 0, 15.9 ],
+      "to": [ 16, 16, 16 ],
+      "faces": {
+        "east":  { "texture": "#side" },
+        "south": { "texture": "#side" },
+        "west":  { "texture": "#side" }
+      }
+    }
+  ]
+}
