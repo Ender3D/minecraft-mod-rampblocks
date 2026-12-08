@@ -13,6 +13,11 @@ repositories {
 
 loom {
 	splitEnvironmentSourceSets()
+	fabricApi {
+		configureDataGeneration {
+			client = true
+		}
+	}
 
 	mods {
 		"rampblocks" {

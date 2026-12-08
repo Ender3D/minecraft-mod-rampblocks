@@ -20,8 +20,12 @@
 		],
 		"client": [
 			"com.ndrsbox.rampblocks.client.RampblocksClient"
+		],
+		"fabric-datagen": [
+			"com.ndrsbox.rampblocks.datagen.RampDataGenerator"
 		]
-	},
+	}
+,
 	"mixins": [
 		"rampblocks.mixins.json",
 		{
