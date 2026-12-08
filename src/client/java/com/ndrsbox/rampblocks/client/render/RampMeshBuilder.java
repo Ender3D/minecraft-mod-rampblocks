@@ -140,19 +140,34 @@ public final class RampMeshBuilder {
                 1, 0, 1,
                 1, 1, 1
         );
-
+        // Valley triangle 1 (swapped v1 <-> v2 so it faces UP/into the valley)
         emitTransformedTri(
                 emitter, facing, flipY, mirrorX, topSprite, null, tintIndex,
                 1, 1, 1,
-                1, 1, 0,
-                0, 0, 0
+                0, 0, 0,
+                1, 1, 0
         );
-
+        // Valley triangle 2 (unchanged - already visible in SS2!)
         emitTransformedTri(
                 emitter, facing, flipY, mirrorX, topSprite, null, tintIndex,
                 0, 1, 1,
                 0, 0, 0,
                 1, 1, 1
+        );
+        // West triangular side wall (X = 0) - closes the side where a straight ramp connects!
+        emitTransformedTri(
+                emitter, facing, flipY, mirrorX, sideSprite, null, -1,
+                0, 1, 1,
+                0, 0, 1,
+                0, 0, 0
+        );
+
+        // North triangular side wall (Z = 0) - closes the other side where a straight ramp connects!
+        emitTransformedTri(
+                emitter, facing, flipY, mirrorX, sideSprite, null, -1,
+                1, 1, 0,
+                0, 0, 0,
+                1, 0, 0
         );
     }
     private static void emitTransformedTri(
