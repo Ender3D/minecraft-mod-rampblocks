@@ -35,6 +35,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import java.util.Set;
+
 public final class RampRegistry {
     public record RampEntry(Identifier rampId, Identifier baseId, RampBlock rampBlock, Block baseBlock) {}
 
@@ -44,6 +46,25 @@ public final class RampRegistry {
     public static final ResourceKey<CreativeModeTab> RAMP_TAB_KEY = ResourceKey.create(
             Registries.CREATIVE_MODE_TAB,
             Identifier.fromNamespaceAndPath(Rampblocks.MOD_ID, "ramp_blocks")
+    );
+
+    // Add any vanilla blocks here that you do NOT want to generate ramps for
+    private static final Set<Block> EXCLUDED_BLOCKS = Set.of(
+            Blocks.CRAFTING_TABLE,
+            Blocks.LOOM,
+            Blocks.BOOKSHELF,
+            Blocks.CARTOGRAPHY_TABLE,
+            Blocks.FLETCHING_TABLE,
+            Blocks.SMITHING_TABLE,
+            Blocks.CARVED_PUMPKIN,
+            Blocks.JACK_O_LANTERN,
+            Blocks.PISTON,
+            Blocks.STICKY_PISTON,
+            Blocks.MOVING_PISTON,
+            Blocks.PISTON_HEAD,
+            Blocks.NOTE_BLOCK,
+            Blocks.JUKEBOX,
+            Blocks.DRIED_GHAST
     );
 
     private RampRegistry() {}
@@ -109,9 +130,13 @@ public final class RampRegistry {
     }
 
     private static boolean isEligibleCubeBlock(Block block) {
-        if (block == Blocks.AIR || block == Blocks.VOID_AIR || block == Blocks.CAVE_AIR || block == Blocks.BARRIER) {
-            return false;
-        }
+            if (EXCLUDED_BLOCKS.contains(block)
+                    || block == Blocks.AIR
+                    || block == Blocks.VOID_AIR
+                    || block == Blocks.CAVE_AIR
+                    || block == Blocks.BARRIER) {
+                return false;
+            }
         // Exclude special behavior blocks that break when turned into stairs
         if (block instanceof EntityBlock
                 || block instanceof FallingBlock
