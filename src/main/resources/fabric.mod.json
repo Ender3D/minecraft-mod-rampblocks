@@ -3,13 +3,13 @@
 	"id": "rampblocks",
 	"version": "${version}",
 	"name": "rampblocks",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "Adds smooth 45-degree sloped ramp blocks—complete with automatic inner/outer corners, upside-down placement, and live resource pack texture inheritance—for over 350 vanilla blocks.",
 	"authors": [
 		"Me!"
 	],
 	"contact": {
 		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"sources": "https://github.com/Ender3D/minecraft-mod-rampblocks"
 	},
 	"license": "CC0-1.0",
 	"icon": "assets/rampblocks/icon.png",
