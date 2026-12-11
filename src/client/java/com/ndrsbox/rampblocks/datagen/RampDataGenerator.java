@@ -60,6 +60,7 @@ public class RampDataGenerator implements DataGeneratorEntrypoint {
                 JsonObject special = new JsonObject();
                 special.addProperty("type", "rampblocks:ramp_item");
                 special.addProperty("block", entry.baseId().toString());
+                special.addProperty("shape", entry.shapeType()); // <-- ADD THIS LINE
                 model.add("model", special);
 
                 root.add("model", model);
@@ -86,7 +87,7 @@ public class RampDataGenerator implements DataGeneratorEntrypoint {
         public void generateTranslations(HolderLookup.Provider registries, FabricLanguageProvider.TranslationBuilder builder) {
             for (RampRegistry.RampEntry entry : RampRegistry.entries()) {
                 String prettyBase = formatPath(entry.baseId().getPath());
-                builder.add(entry.rampBlock(), prettyBase + " Ramp");
+                builder.add(entry.rampBlock(), prettyBase + entry.labelSuffix());
             }
         }
 
@@ -166,21 +167,47 @@ public class RampDataGenerator implements DataGeneratorEntrypoint {
                         Block base = entry.baseBlock();
                         Block ramp = entry.rampBlock();
 
-                        // 3 base blocks in stair pattern -> 6 ramps
-                        shaped(RecipeCategory.BUILDING_BLOCKS, ramp, 6)
-                                .pattern("#  ")
-                                .pattern("## ")
-                                .pattern("###")
-                                .define('#', base)
-                                .unlockedBy(getHasName(base), has(base))
-                                //.save(recipes);
-                                .save(this.output);
-
+                        switch (entry.shapeType()) {
+                            case "vertical_ramp" -> shaped(RecipeCategory.BUILDING_BLOCKS, ramp, 6)
+                                    .pattern("###")
+                                    .pattern("## ")
+                                    .pattern("#  ")
+                                    .define('#', base)
+                                    .unlockedBy(getHasName(base), has(base))
+                                    .save(this.output);
+                            case "pyramid_ramp" -> shaped(RecipeCategory.BUILDING_BLOCKS, ramp, 4)
+                                    .pattern(" # ")
+                                    .pattern("###")
+                                    .define('#', base)
+                                    .unlockedBy(getHasName(base), has(base))
+                                    .save(this.output);
+                            case "gentle_ramp" -> shaped(RecipeCategory.BUILDING_BLOCKS, ramp, 6)
+                                    .pattern("  #")
+                                    .pattern("###")
+                                    .define('#', base)
+                                    .unlockedBy(getHasName(base), has(base))
+                                    .save(this.output);
+                            case "wall_spike" -> shaped(RecipeCategory.BUILDING_BLOCKS, ramp, 4)
+                                    .pattern("#  ")
+                                    .pattern("## ")
+                                    .pattern("#  ")
+                                    .define('#', base)
+                                    .unlockedBy(getHasName(base), has(base))
+                                    .save(this.output);
+                            default -> shaped(RecipeCategory.BUILDING_BLOCKS, ramp, 6)
+                                    .pattern("#  ")
+                                    .pattern("## ")
+                                    .pattern("###")
+                                    .define('#', base)
+                                    .unlockedBy(getHasName(base), has(base))
+                                    .save(this.output);
+                        }
 
                         // 1 base block in stonecutter -> 1 ramp
                         stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ramp, base);
                     }
                 }
+
             };
         }
 

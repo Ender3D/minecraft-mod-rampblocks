@@ -20,7 +20,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.FallingBlock;
-import net.minecraft.world.level.block.GrassBlock;
 import net.minecraft.world.level.block.InfestedBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.LiquidBlock;
@@ -28,17 +27,18 @@ import net.minecraft.world.level.block.SlimeBlock;
 import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-
 import java.util.Set;
+import com.ndrsbox.rampblocks.block.GentleRampBlock;
+import com.ndrsbox.rampblocks.block.PyramidRampBlock;
+import com.ndrsbox.rampblocks.block.VerticalRampBlock;
 
 public final class RampRegistry {
-    public record RampEntry(Identifier rampId, Identifier baseId, RampBlock rampBlock, Block baseBlock) {}
+    public record RampEntry(Identifier rampId, Identifier baseId, Block rampBlock, Block baseBlock, String shapeType, String labelSuffix) {}
 
     private static final List<RampEntry> ENTRIES = new ArrayList<>();
     private static final Map<Block, RampEntry> BY_RAMP_BLOCK = new LinkedHashMap<>();
@@ -81,34 +81,20 @@ public final class RampRegistry {
 
         for (Block baseBlock : vanillaBlocks) {
             Identifier baseId = BuiltInRegistries.BLOCK.getKey(baseBlock);
-            String rampName = baseId.getPath() + "_ramp";
-            Identifier rampId = Identifier.fromNamespaceAndPath(Rampblocks.MOD_ID, rampName);
+            String path = baseId.getPath();
 
-            ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, rampId);
-            ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, rampId);
-
-            RampBlock ramp = new RampBlock(
-                    baseBlock,
-                    BlockBehaviour.Properties.ofFullCopy(baseBlock)
-                            .mapColor(baseBlock.defaultMapColor())
-                            .lightLevel(state -> baseBlock.defaultBlockState().getLightEmission())
-                            .noOcclusion()
-                            .setId(blockKey)
-            );
-
-
-            Registry.register(BuiltInRegistries.BLOCK, blockKey, ramp);
-
-            BlockItem item = new BlockItem(
-                    ramp,
-                    new Item.Properties().setId(itemKey).useBlockDescriptionPrefix()
-            );
-            Registry.register(BuiltInRegistries.ITEM, itemKey, item);
-
-            RampEntry entry = new RampEntry(rampId, baseId, ramp, baseBlock);
-            ENTRIES.add(entry);
-            BY_RAMP_BLOCK.put(ramp, entry);
+            registerVariant(baseBlock, baseId, path + "_ramp", "ramp", " Ramp",
+                    props -> new RampBlock(baseBlock, props));
+            registerVariant(baseBlock, baseId, path + "_vertical_ramp", "vertical_ramp", " Vertical Ramp",
+                    props -> new VerticalRampBlock(baseBlock, props));
+            registerVariant(baseBlock, baseId, path + "_pyramid_ramp", "pyramid_ramp", " Pyramid Cap",
+                    props -> new PyramidRampBlock(baseBlock, props));
+            registerVariant(baseBlock, baseId, path + "_gentle_ramp", "gentle_ramp", " Gentle Ramp",
+                    props -> new GentleRampBlock(baseBlock, props));
+            registerVariant(baseBlock, baseId, path + "_wall_spike", "wall_spike", " Wall Spike",
+                    props -> new com.ndrsbox.rampblocks.block.WallSpikeBlock(baseBlock, props));
         }
+
 
         // Register dedicated Creative Mode Tab
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, RAMP_TAB_KEY, FabricCreativeModeTab.builder()
@@ -128,6 +114,33 @@ public final class RampRegistry {
                 .build()
         );
     }
+
+    private static void registerVariant(
+            Block baseBlock, Identifier baseId, String name,
+            String shapeType, String labelSuffix,
+            java.util.function.Function<BlockBehaviour.Properties, Block> factory
+    ) {
+        Identifier rampId = Identifier.fromNamespaceAndPath(Rampblocks.MOD_ID, name);
+        ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, rampId);
+        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, rampId);
+
+        Block block = factory.apply(
+                BlockBehaviour.Properties.ofFullCopy(baseBlock)
+                        .mapColor(baseBlock.defaultMapColor())
+                        .lightLevel(state -> baseBlock.defaultBlockState().getLightEmission())
+                        .noOcclusion()
+                        .setId(blockKey)
+        );
+        Registry.register(BuiltInRegistries.BLOCK, blockKey, block);
+
+        BlockItem item = new BlockItem(block, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix());
+        Registry.register(BuiltInRegistries.ITEM, itemKey, item);
+
+        RampEntry entry = new RampEntry(rampId, baseId, block, baseBlock, shapeType, labelSuffix);
+        ENTRIES.add(entry);
+        BY_RAMP_BLOCK.put(block, entry);
+    }
+
 
     private static boolean isEligibleCubeBlock(Block block) {
             if (EXCLUDED_BLOCKS.contains(block)

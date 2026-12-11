@@ -17,11 +17,13 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.GrassColor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import com.ndrsbox.rampblocks.client.render.RampOutlineRenderer;
 
 public class RampblocksClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+
 		SpecialModelRenderers.ID_MAPPER.put(
 				Identifier.fromNamespaceAndPath(Rampblocks.MOD_ID, "ramp_item"),
 				RampSpecialItemRenderer.Unbaked.MAP_CODEC

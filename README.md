@@ -1,40 +1,54 @@
-# Ramp Blocks (Smooth Slopes, Corners & Full Vanilla Coverage)
+# Ramp Blocks (Smooth Slopes, Corners, Caps & Full Vanilla Coverage)
 
 Building roofs, roads, terrain transitions, and diagonal structures in vanilla Minecraft normally forces you into blocky stair steps or awkward slab ledges. Standard stairs break smooth sightlines, while traditional slope mods rely on hardcoded textures that clash with resource packs or leave out half the block palette.
 
-**Ramp Blocks** introduces dynamically generated, 45-degree sloped variants for virtually every solid full-cube block in Minecraft—complete with automatic inner and outer corner connections, upside-down placement, and live texture inheritance that adapts seamlessly to any resource pack.
+**Ramp Blocks** introduces dynamically generated, smooth-sloped variants for virtually every solid full-cube block in Minecraft—featuring **5 distinct architectural shapes**, custom micro-step collision for effortless walking, clean diagonal selection wireframes, and live texture inheritance that adapts seamlessly to any resource pack.
 
 ---
 
 ## Features
 
-* **350+ Vanilla Block Variants:** Automatically scans and registers `<block>_ramp` variants across the entire vanilla palette—including planks, logs, stone, bricks, concrete, terracotta, copper, quartz, wool, dirt, and biome-tinted grass blocks.
-* **Smart Stair-Style Placement & Corner Merging:** Behaves just like vanilla stairs. Place ramps right-side up or upside down, rotate them in all four cardinal directions, and watch adjacent ramps automatically snap into watertight inner and outer corners.
-* **True 45° Geometry & Voxel Hitboxes:** Features smooth diagonal collision and outline shapes that let players walk and sprint effortlessly up slopes without jumping, plus full waterlogging support.
-* **Live Resource Pack & High-Res Compatibility:** Rather than bundling static textures, Ramp Blocks dynamically extracts textures, UVs, and biome tinting directly from the base block's live model at runtime—supporting 16x vanilla up through 128x+ resource packs out of the box.
-* **Custom 3D Inventory & Hand Models:** Every ramp renders as a clean, properly scaled 3D diagonal wedge in your hotbar, inventory, item frames, and both first- and third-person hands.
+* **5 Architectural Shapes Across 350+ Base Materials:** Automatically generates `<block>_ramp`, `<block>_gentle_ramp`, `<block>_vertical_ramp`, `<block>_pyramid_ramp`, and `<block>_wall_spike` variants across the vanilla palette—including planks, logs, stone, bricks, concrete, terracotta, copper, quartz, wool, dirt, and biome-tinted grass blocks.
+* **Smart Stair-Style Placement & Corner Merging:** Standard ramps behave just like vanilla stairs—place them right-side up or upside down, rotate them in all four cardinal directions, and watch adjacent ramps automatically snap into clean inner and outer corners.
+* **2-Block Gentle Slopes with Smart Stacking:** Build shallow 26.5° inclines using Gentle Ramps (`LOWER` 0.0–0.5 and `UPPER` 0.5–1.0). Placing a Gentle Ramp directly in front of a `LOWER` Gentle Ramp automatically places the `UPPER` half, and right-clicking with any **shovel** or **Gentle Ramp** toggles between halves on the fly.
+* **Vertical Ramps, Pyramid Caps & Wall Spikes:**
+  * **Vertical Ramps:** 45-degree triangular wall/pillar blocks that orient to whichever corner quadrant you click.
+  * **Pyramid Caps:** 4-sided roof peaks (and inverted ceiling tips) to cleanly cap off sloped roofs.
+  * **Wall Spikes:** Horizontal 4-sided pyramids that mount flush against walls for battlements, traps, and gothic builds.
+* **Smooth Collision & Clean Diagonal Wireframes:** Standalone block implementations with micro-stepped `VoxelShape` hitboxes and uphill movement assist let players walk and sprint smoothly up inclines without jumping, paired with custom diagonal block highlight wireframes and full waterlogging support.
+* **Live Resource Pack & High-Res Compatibility:** Dynamically extracts textures, UVs, directional shading normals, smooth ambient occlusion, and biome tinting from each base block's live model at runtime—supporting 16x vanilla up through 128x+ resource packs out of the box.
+* **Custom 3D Inventory & Hand Models:** Every shape renders as a distinct, properly angled 3D model in your hotbar, inventory, item frames, and both first- and third-person hands.
 * **Dedicated Creative Tab & Survival Integration:** Includes an organized **Ramp Blocks** Creative Mode tab, self-dropping loot tables, inherited mining tool tags (axe, pickaxe, shovel, hoe, and tool tiers), and full Crafting Table + Stonecutter recipes.
 
 ---
 
 ## How It Works
 
-Instead of relying on hundreds of rigid JSON blockstate models, Ramp Blocks builds its geometry procedurally at startup using the Fabric Renderer API. 
+Instead of relying on thousands of rigid JSON blockstate models, Ramp Blocks builds its geometry procedurally at startup using the Fabric Renderer API.
 
-1. **Dynamic Registry Scanning:** During initialization, `RampRegistry` inspects `BuiltInRegistries.BLOCK` for eligible full-cube blocks while filtering out non-cube shapes, liquids, gravity blocks, unbreakable technical blocks, and block entities.
-2. **Procedural Mesh Baking:** When chunks or items render, `RampBlockStateModel` and `RampSpecialItemRenderer` query the base block's live `BlockStateModel` for its top, bottom, and side sprites and project them cleanly onto straight, inner-corner, or outer-corner wedge meshes.
-3. **Full Survival Parity:** Every registered ramp inherits the base block's hardness, blast resistance, sound group, map color, light level, and mining speed tags, and can be crafted either in a **Crafting Table** (3 base blocks in a stair pattern → 6 ramps) or a **Stonecutter** (1 base block → 1 ramp).
+1. **Dynamic Registry Scanning:** During initialization, `RampRegistry` inspects `BuiltInRegistries.BLOCK` for eligible full-cube blocks (filtering out non-cube shapes, liquids, gravity blocks, unbreakable technical blocks, and block entities) and registers all 5 shape variants for each material.
+2. **Procedural Mesh Baking & Custom Outlines:** When chunks, items, or block highlights render, `RampBlockStateModel`, `RampSpecialItemRenderer`, and `RampOutlineRenderer` query the base block's live `BlockStateModel` for its top, bottom, and side sprites and project them onto smooth sloped meshes with directional normals and clean diagonal wireframes.
+3. **Full Survival Parity:** Every registered variant inherits the base block's hardness, blast resistance, sound group, map color, light level, and mining speed tags, and can be crafted in either a **Crafting Table** or a **Stonecutter**.
 
 ---
 
 ## Crafting & Usage
 
-* **Crafting Table:** Arrange **3 matching base blocks** in a standard stair pattern to craft **6 Ramps**.
-* **Stonecutter:** Place **1 base block** into a Stonecutter for **1 Ramp**.
-* **Placement:**
-  * Aim at the **bottom half** of a block face to place a right-side-up ramp.
-  * Aim at the **top half** of a block face to place an upside-down ramp.
-  * Place ramps at 90-degree angles to automatically form **inner** and **outer** corners.
+### Crafting Table Recipes
+* **Standard Ramp (6x):** 3 matching base blocks in a bottom-left stair pattern (`#  ` / `## ` / `###`).
+* **Gentle Ramp (6x):** 4 matching base blocks in a shallow step pattern (`  #` / `###`).
+* **Vertical Ramp (6x):** 6 matching base blocks in a top-left diagonal pattern (`###` / `## ` / `#  `).
+* **Pyramid Cap (4x):** 4 matching base blocks in a peak pattern (` # ` / `###`).
+* **Wall Spike (4x):** 4 matching base blocks in a side-pointing wedge (`#  ` / `## ` / `#  `).
+
+### Stonecutter
+* Place **1 base block** into a Stonecutter to craft **1** of any Ramp variant directly.
+
+### Placement Controls
+* **Standard & Gentle Ramps / Pyramid Caps:** Aim at the **bottom half** of a block face for right-side-up placement, or the **top half** for upside-down placement.
+* **Gentle Ramp Resizing:** Place a Gentle Ramp behind a `LOWER` Gentle Ramp to auto-place the `UPPER` half, or **right-click** an existing Gentle Ramp while holding any **shovel** or **Gentle Ramp** to toggle between `LOWER` and `UPPER`.
+* **Vertical Ramps:** Click near any of the 4 corner quadrants of a block face to orient the 45° diagonal face.
+* **Wall Spikes:** Click directly on any vertical wall face to mount the spike pointing outward.
 
 ---
 
