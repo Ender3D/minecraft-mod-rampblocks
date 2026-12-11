@@ -47,6 +47,16 @@ public final class RampRegistry {
             Registries.CREATIVE_MODE_TAB,
             Identifier.fromNamespaceAndPath(Rampblocks.MOD_ID, "ramp_blocks")
     );
+    public static final ResourceKey<CreativeModeTab> RAMP_SLOPES_TAB_KEY = ResourceKey.create(
+            Registries.CREATIVE_MODE_TAB,
+            Identifier.fromNamespaceAndPath(Rampblocks.MOD_ID, "ramp_slopes_walls")
+    );
+
+    public static final ResourceKey<CreativeModeTab> RAMP_CAPS_TAB_KEY = ResourceKey.create(
+            Registries.CREATIVE_MODE_TAB,
+            Identifier.fromNamespaceAndPath(Rampblocks.MOD_ID, "ramp_caps_spikes")
+    );
+
 
     // Add any vanilla blocks here that you do NOT want to generate ramps for
     private static final Set<Block> EXCLUDED_BLOCKS = Set.of(
@@ -97,7 +107,16 @@ public final class RampRegistry {
 
 
         // Register dedicated Creative Mode Tab
-        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, RAMP_TAB_KEY, FabricCreativeModeTab.builder()
+        // Tab 1: Original Ramp Blocks
+        registerTab(RAMP_TAB_KEY, "Ramp Blocks", Blocks.OAK_PLANKS, List.of("ramp"));
+
+        // Tab 2: Gentle Ramps + Vertical Ramps (grouped by shape)
+        registerTab(RAMP_SLOPES_TAB_KEY, "Ramp Slopes & Walls", Blocks.OAK_PLANKS, List.of("gentle_ramp", "vertical_ramp"));
+
+        // Tab 3: Pyramid Caps + Wall Spikes (grouped by shape)
+        registerTab(RAMP_CAPS_TAB_KEY, "Ramp Caps & Spikes", Blocks.STONE_BRICKS, List.of("pyramid_ramp", "wall_spike"));
+
+        /*Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, RAMP_TAB_KEY, FabricCreativeModeTab.builder()
                 .title(Component.literal("Ramp Blocks"))
                 .icon(() -> {
                     RampEntry oak = BY_RAMP_BLOCK.values().stream()
@@ -112,8 +131,35 @@ public final class RampRegistry {
                     }
                 })
                 .build()
+        );*/
+    }
+
+    private static void registerTab(
+            ResourceKey<CreativeModeTab> tabKey, String title, Block iconBase, List<String> shapeTypes
+    ) {
+        String primaryShape = shapeTypes.getFirst();
+        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, tabKey, FabricCreativeModeTab.builder()
+                .title(Component.literal(title))
+                .icon(() -> {
+                    RampEntry iconEntry = BY_RAMP_BLOCK.values().stream()
+                            .filter(e -> e.baseBlock() == iconBase && e.shapeType().equals(primaryShape))
+                            .findFirst()
+                            .orElse(ENTRIES.getFirst());
+                    return new ItemStack(iconEntry.rampBlock());
+                })
+                .displayItems((params, output) -> {
+                    for (String shape : shapeTypes) {
+                        for (RampEntry entry : ENTRIES) {
+                            if (entry.shapeType().equals(shape)) {
+                                output.accept(entry.rampBlock());
+                            }
+                        }
+                    }
+                })
+                .build()
         );
     }
+
 
     private static void registerVariant(
             Block baseBlock, Identifier baseId, String name,
