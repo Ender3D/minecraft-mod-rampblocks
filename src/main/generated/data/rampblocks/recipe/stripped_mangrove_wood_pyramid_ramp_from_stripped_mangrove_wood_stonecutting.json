@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:stripped_mangrove_wood",
-  "result": {
-    "id": "rampblocks:stripped_mangrove_wood_pyramid_ramp"
-  }
-}

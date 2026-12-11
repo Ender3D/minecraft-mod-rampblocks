@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:warped_nylium",
-  "result": {
-    "id": "rampblocks:warped_nylium_gentle_ramp"
-  }
-}

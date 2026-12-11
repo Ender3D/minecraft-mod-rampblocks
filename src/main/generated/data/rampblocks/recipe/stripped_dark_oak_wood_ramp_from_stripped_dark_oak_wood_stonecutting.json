@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:stripped_dark_oak_wood",
-  "result": {
-    "id": "rampblocks:stripped_dark_oak_wood_ramp"
-  }
-}

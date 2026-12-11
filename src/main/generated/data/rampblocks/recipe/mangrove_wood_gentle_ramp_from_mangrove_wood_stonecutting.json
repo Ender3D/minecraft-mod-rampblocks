@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:mangrove_wood",
-  "result": {
-    "id": "rampblocks:mangrove_wood_gentle_ramp"
-  }
-}

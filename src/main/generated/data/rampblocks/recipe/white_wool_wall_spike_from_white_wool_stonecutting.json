@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:white_wool",
-  "result": {
-    "id": "rampblocks:white_wool_wall_spike"
-  }
-}

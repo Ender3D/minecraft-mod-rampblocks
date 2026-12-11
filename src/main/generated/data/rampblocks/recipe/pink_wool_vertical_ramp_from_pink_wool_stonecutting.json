@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:pink_wool",
-  "result": {
-    "id": "rampblocks:pink_wool_vertical_ramp"
-  }
-}

@@ -103,6 +103,8 @@ public final class RampRegistry {
                     props -> new GentleRampBlock(baseBlock, props));
             registerVariant(baseBlock, baseId, path + "_wall_spike", "wall_spike", " Wall Spike",
                     props -> new com.ndrsbox.rampblocks.block.WallSpikeBlock(baseBlock, props));
+            registerVariant(baseBlock, baseId, path + "_ridge_ramp", "ridge_ramp", " Ridge Cap",
+                    props -> new com.ndrsbox.rampblocks.block.RidgeRampBlock(baseBlock, props));
         }
 
 
@@ -113,25 +115,10 @@ public final class RampRegistry {
         // Tab 2: Gentle Ramps + Vertical Ramps (grouped by shape)
         registerTab(RAMP_SLOPES_TAB_KEY, "Ramp Slopes & Walls", Blocks.OAK_PLANKS, List.of("gentle_ramp", "vertical_ramp"));
 
-        // Tab 3: Pyramid Caps + Wall Spikes (grouped by shape)
-        registerTab(RAMP_CAPS_TAB_KEY, "Ramp Caps & Spikes", Blocks.STONE_BRICKS, List.of("pyramid_ramp", "wall_spike"));
+        // Tab 3: Ridge Ramps + Pyramid Caps + Wall Spikes (grouped by shape)
+        registerTab(RAMP_CAPS_TAB_KEY, "Ramp Caps & Spikes", Blocks.STONE_BRICKS, List.of("ridge_ramp", "pyramid_ramp", "wall_spike"));
 
-        /*Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, RAMP_TAB_KEY, FabricCreativeModeTab.builder()
-                .title(Component.literal("Ramp Blocks"))
-                .icon(() -> {
-                    RampEntry oak = BY_RAMP_BLOCK.values().stream()
-                            .filter(e -> e.baseBlock() == Blocks.OAK_PLANKS)
-                            .findFirst()
-                            .orElse(ENTRIES.getFirst());
-                    return new ItemStack(oak.rampBlock());
-                })
-                .displayItems((params, output) -> {
-                    for (RampEntry entry : ENTRIES) {
-                        output.accept(entry.rampBlock());
-                    }
-                })
-                .build()
-        );*/
+
     }
 
     private static void registerTab(
@@ -175,6 +162,7 @@ public final class RampRegistry {
                         .mapColor(baseBlock.defaultMapColor())
                         .lightLevel(state -> baseBlock.defaultBlockState().getLightEmission())
                         .noOcclusion()
+                        .forceSolidOn()
                         .setId(blockKey)
         );
         Registry.register(BuiltInRegistries.BLOCK, blockKey, block);

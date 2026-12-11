@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:cherry_log",
-  "result": {
-    "id": "rampblocks:cherry_log_wall_spike"
-  }
-}

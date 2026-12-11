@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:polished_tuff",
-  "result": {
-    "id": "rampblocks:polished_tuff_pyramid_ramp"
-  }
-}

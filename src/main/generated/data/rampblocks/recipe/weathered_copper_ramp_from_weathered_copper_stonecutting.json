@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:weathered_copper",
-  "result": {
-    "id": "rampblocks:weathered_copper_ramp"
-  }
-}

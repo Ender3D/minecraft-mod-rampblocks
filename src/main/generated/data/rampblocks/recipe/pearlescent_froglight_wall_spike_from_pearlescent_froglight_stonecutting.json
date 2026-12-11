@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:pearlescent_froglight",
-  "result": {
-    "id": "rampblocks:pearlescent_froglight_wall_spike"
-  }
-}

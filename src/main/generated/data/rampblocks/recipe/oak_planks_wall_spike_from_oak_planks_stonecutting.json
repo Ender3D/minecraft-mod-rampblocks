@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:oak_planks",
-  "result": {
-    "id": "rampblocks:oak_planks_wall_spike"
-  }
-}

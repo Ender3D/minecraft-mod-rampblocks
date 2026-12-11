@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:bamboo_mosaic",
-  "result": {
-    "id": "rampblocks:bamboo_mosaic_ramp"
-  }
-}

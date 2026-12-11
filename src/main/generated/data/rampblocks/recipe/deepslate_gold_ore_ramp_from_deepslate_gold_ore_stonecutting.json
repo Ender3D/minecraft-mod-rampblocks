@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:deepslate_gold_ore",
-  "result": {
-    "id": "rampblocks:deepslate_gold_ore_ramp"
-  }
-}

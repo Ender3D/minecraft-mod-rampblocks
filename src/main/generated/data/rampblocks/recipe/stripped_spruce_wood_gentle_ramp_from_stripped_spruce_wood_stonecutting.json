@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:stripped_spruce_wood",
-  "result": {
-    "id": "rampblocks:stripped_spruce_wood_gentle_ramp"
-  }
-}

@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:warped_hyphae",
-  "result": {
-    "id": "rampblocks:warped_hyphae_vertical_ramp"
-  }
-}

@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:stripped_warped_stem",
-  "result": {
-    "id": "rampblocks:stripped_warped_stem_gentle_ramp"
-  }
-}

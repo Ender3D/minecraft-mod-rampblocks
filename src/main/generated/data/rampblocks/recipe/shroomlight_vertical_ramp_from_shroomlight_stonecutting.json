@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:shroomlight",
-  "result": {
-    "id": "rampblocks:shroomlight_vertical_ramp"
-  }
-}

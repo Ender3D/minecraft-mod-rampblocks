@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:mangrove_log",
-  "result": {
-    "id": "rampblocks:mangrove_log_wall_spike"
-  }
-}

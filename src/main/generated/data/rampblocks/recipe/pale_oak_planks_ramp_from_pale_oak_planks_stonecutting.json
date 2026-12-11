@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:pale_oak_planks",
-  "result": {
-    "id": "rampblocks:pale_oak_planks_ramp"
-  }
-}

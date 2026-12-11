@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:sponge",
-  "result": {
-    "id": "rampblocks:sponge_pyramid_ramp"
-  }
-}

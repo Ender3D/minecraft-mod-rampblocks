@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:cracked_nether_bricks",
-  "result": {
-    "id": "rampblocks:cracked_nether_bricks_vertical_ramp"
-  }
-}

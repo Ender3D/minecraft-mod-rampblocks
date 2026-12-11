@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:gold_block",
-  "result": {
-    "id": "rampblocks:gold_block_vertical_ramp"
-  }
-}

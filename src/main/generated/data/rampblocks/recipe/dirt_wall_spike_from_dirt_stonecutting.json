@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:dirt",
-  "result": {
-    "id": "rampblocks:dirt_wall_spike"
-  }
-}

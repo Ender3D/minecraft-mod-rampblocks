@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:dark_prismarine",
-  "result": {
-    "id": "rampblocks:dark_prismarine_pyramid_ramp"
-  }
-}

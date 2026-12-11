@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:gray_wool",
-  "result": {
-    "id": "rampblocks:gray_wool_pyramid_ramp"
-  }
-}

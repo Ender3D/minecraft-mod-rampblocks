@@ -135,12 +135,18 @@ public class RampDataGenerator implements DataGeneratorEntrypoint {
                     BlockTags.NEEDS_DIAMOND_TOOL
             );
 
+            var motionBlocking = tag(BlockTags.BLOCKS_MOTION_IN_HEIGHTMAP);
+            var motionBlockingNoLeaves = tag(BlockTags.BLOCKS_MOTION_IN_HEIGHTMAP_NO_LEAVES);
+
             for (RampRegistry.RampEntry entry : RampRegistry.entries()) {
+                var rampKey = BuiltInRegistries.BLOCK.getResourceKey(entry.rampBlock()).orElseThrow();
+                motionBlocking.add(rampKey);
+                motionBlockingNoLeaves.add(rampKey);
+
                 var baseHolder = BuiltInRegistries.BLOCK.wrapAsHolder(entry.baseBlock());
                 for (TagKey<Block> tag : toolTags) {
                     if (baseHolder.is(tag)) {
-                        //valueLookupBuilder(tag).add(entry.rampBlock());
-                        tag(tag).add(BuiltInRegistries.BLOCK.getResourceKey(entry.rampBlock()).orElseThrow());
+                        tag(tag).add(rampKey);
                     }
                 }
             }
@@ -178,6 +184,12 @@ public class RampDataGenerator implements DataGeneratorEntrypoint {
                             case "pyramid_ramp" -> shaped(RecipeCategory.BUILDING_BLOCKS, ramp, 4)
                                     .pattern(" # ")
                                     .pattern("###")
+                                    .define('#', base)
+                                    .unlockedBy(getHasName(base), has(base))
+                                    .save(this.output);
+                            case "ridge_ramp" -> shaped(RecipeCategory.BUILDING_BLOCKS, ramp, 6)
+                                    .pattern(" # ")
+                                    .pattern("# #")
                                     .define('#', base)
                                     .unlockedBy(getHasName(base), has(base))
                                     .save(this.output);

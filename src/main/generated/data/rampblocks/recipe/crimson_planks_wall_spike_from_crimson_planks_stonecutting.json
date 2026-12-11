@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:crimson_planks",
-  "result": {
-    "id": "rampblocks:crimson_planks_wall_spike"
-  }
-}

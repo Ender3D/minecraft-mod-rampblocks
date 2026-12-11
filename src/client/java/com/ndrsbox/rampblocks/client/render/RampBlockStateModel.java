@@ -82,12 +82,19 @@ public class RampBlockStateModel implements BlockStateModel, FabricBlockStateMod
                     topSprite, bottomSprite, sideSprite, tintIndex
             );
         }else if (block instanceof com.ndrsbox.rampblocks.block.WallSpikeBlock) {
-        RampMeshBuilder.emitWallSpike(
-                emitter,
-                state.getValue(com.ndrsbox.rampblocks.block.WallSpikeBlock.FACING),
-                topSprite, bottomSprite, sideSprite, tintIndex
-        );
-    }
+            RampMeshBuilder.emitWallSpike(
+                    emitter,
+                    state.getValue(com.ndrsbox.rampblocks.block.WallSpikeBlock.FACING),
+                    topSprite, bottomSprite, sideSprite, tintIndex
+            );
+        }else if (block instanceof com.ndrsbox.rampblocks.block.RidgeRampBlock) {
+            RampMeshBuilder.emitRidgeRamp(
+                    emitter,
+                    state.getValue(com.ndrsbox.rampblocks.block.RidgeRampBlock.FACING),
+                    state.getValue(com.ndrsbox.rampblocks.block.RidgeRampBlock.HALF),
+                    topSprite, bottomSprite, sideSprite, tintIndex
+            );
+        }
     }
 
     private TextureAtlasSprite getSpriteForFace(BlockStateModel model, Direction dir, RandomSource random) {

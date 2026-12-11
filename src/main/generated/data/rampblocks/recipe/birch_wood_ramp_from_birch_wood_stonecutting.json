@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:birch_wood",
-  "result": {
-    "id": "rampblocks:birch_wood_ramp"
-  }
-}

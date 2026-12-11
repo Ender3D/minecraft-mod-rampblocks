@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:brown_concrete",
-  "result": {
-    "id": "rampblocks:brown_concrete_gentle_ramp"
-  }
-}

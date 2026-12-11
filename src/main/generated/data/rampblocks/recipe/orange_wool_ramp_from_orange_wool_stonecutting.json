@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:orange_wool",
-  "result": {
-    "id": "rampblocks:orange_wool_ramp"
-  }
-}

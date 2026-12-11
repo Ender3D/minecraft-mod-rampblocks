@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:sulfur_bricks",
-  "result": {
-    "id": "rampblocks:sulfur_bricks_gentle_ramp"
-  }
-}

@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:oak_wood",
-  "result": {
-    "id": "rampblocks:oak_wood_vertical_ramp"
-  }
-}

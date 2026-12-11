@@ -66,14 +66,29 @@ public class RampSpecialItemRenderer implements NoDataSpecialModelRenderer {
         collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(TextureAtlas.LOCATION_BLOCKS), (pose, consumer) -> {
             Matrix4f mat = pose.pose();
             switch (this.shape) {
-                case "vertical_ramp" -> emitVerticalItem(consumer, mat, top, bottom, side, topColor, light, overlay);
                 case "pyramid_ramp" -> emitPyramidItem(consumer, mat, bottom, side, topColor, light, overlay);
                 case "gentle_ramp" -> emitGentleItem(consumer, mat, top, bottom, side, topColor, light, overlay);
+                case "vertical_ramp" -> {
+                    Matrix4f verticalMat = new Matrix4f(mat)
+                            .translate(0.5f, 0.5f, 0.5f)
+                            .rotateY((float) Math.toRadians(-30.0f))
+                            .rotateX((float) Math.toRadians(0.0f))
+                            .translate(-0.5f, -0.5f, -0.5f);
+                    emitVerticalItem(consumer, verticalMat, top, bottom, side, topColor, light, overlay);
+                }
+                case "ridge_ramp" -> {
+                    Matrix4f ridgeMat = new Matrix4f(mat)
+                            .translate(0.5f, 0.5f, 0.5f)
+                            .rotateY((float) Math.toRadians(-15.0f))
+                            .rotateX((float) Math.toRadians(0.0f))
+                            .translate(-0.5f, -0.5f, -0.5f);
+                    emitRidgeItem(consumer, ridgeMat, top, bottom, side, topColor, light, overlay);
+                }
                 case "wall_spike" -> {
                     Matrix4f spikeMat = new Matrix4f(mat)
-                            .translate(0.5f, 0.5f, 0.5f)
-                            .rotateY((float) Math.toRadians(45.0f))
-                            .rotateX((float) Math.toRadians(1.0f))
+                            .translate(0.2f, 0.2f, 0.5f)
+                            .rotateY((float) Math.toRadians(-6.0f))
+                            .rotateX((float) Math.toRadians(10.0f))
                             .translate(-0.5f, -0.5f, -0.5f);
                     emitWallSpikeItem(consumer, spikeMat, top, bottom, side, topColor, light, overlay);
                 }
@@ -115,6 +130,20 @@ public class RampSpecialItemRenderer implements NoDataSpecialModelRenderer {
         quad(c, mat, side, topColor, light, overlay, 1,0,0, 0,1, 0.5f,1,0.5f, 0.5f,0, 0.5f,1,0.5f, 0.5f,0, 1,0,1, 1,1, 0.7f,0.7f,0);
         quad(c, mat, side, topColor, light, overlay, 1,0,1, 0,1, 0.5f,1,0.5f, 0.5f,0, 0.5f,1,0.5f, 0.5f,0, 0,0,1, 1,1, 0,0.7f,0.7f);
         quad(c, mat, side, topColor, light, overlay, 0,0,1, 0,1, 0.5f,1,0.5f, 0.5f,0, 0.5f,1,0.5f, 0.5f,0, 0,0,0, 1,1, -0.7f,0.7f,0);
+    }
+
+    private static void emitRidgeItem(
+            VertexConsumer c, Matrix4f mat, TextureAtlasSprite top, TextureAtlasSprite bottom, TextureAtlasSprite side,
+            int topColor, int light, int overlay
+    ) {
+        // Bottom square base
+        quad(c, mat, bottom, -1, light, overlay, 0,0,1, 0,1, 1,0,1, 1,1, 1,0,0, 1,0, 0,0,0, 0,0, 0,-1,0);
+        // Front (Z = 0) and Back (Z = 1) flat triangular gable ends
+        quad(c, mat, side, -1, light, overlay, 1,0,0, 0,1, 0.5f,1,0, 0.5f,0, 0.5f,1,0, 0.5f,0, 0,0,0, 1,1, 0,0,-1);
+        quad(c, mat, side, -1, light, overlay, 0,0,1, 0,1, 0.5f,1,1, 0.5f,0, 0.5f,1,1, 0.5f,0, 1,0,1, 1,1, 0,0,1);
+        // Left (West) and Right (East) sloped roof faces (uses topColor for grass tint!)
+        quad(c, mat, top, topColor, light, overlay, 0,0,1, 0,1, 0.5f,1,1, 0,0, 0.5f,1,0, 1,0, 0,0,0, 1,1, -0.7f,0.7f,0);
+        quad(c, mat, top, topColor, light, overlay, 1,0,0, 0,1, 0.5f,1,0, 0,0, 0.5f,1,1, 1,0, 1,0,1, 1,1, 0.7f,0.7f,0);
     }
 
     private static void emitWallSpikeItem(

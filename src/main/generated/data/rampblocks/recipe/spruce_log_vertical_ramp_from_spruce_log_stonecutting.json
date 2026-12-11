@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:spruce_log",
-  "result": {
-    "id": "rampblocks:spruce_log_vertical_ramp"
-  }
-}

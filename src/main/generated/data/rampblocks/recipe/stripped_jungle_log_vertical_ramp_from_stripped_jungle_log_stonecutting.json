@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:stripped_jungle_log",
-  "result": {
-    "id": "rampblocks:stripped_jungle_log_vertical_ramp"
-  }
-}

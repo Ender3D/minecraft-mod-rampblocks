@@ -44,6 +44,11 @@ public final class RampOutlineRenderer {
                 drawGentleEdges(pose, consumer, facing, flipY, mirrorX, upper, shape, color, width);
             }else if (block instanceof com.ndrsbox.rampblocks.block.WallSpikeBlock) {
                 drawWallSpikeEdges(pose, consumer, state.getValue(com.ndrsbox.rampblocks.block.WallSpikeBlock.FACING), color, width);
+            }else if (block instanceof com.ndrsbox.rampblocks.block.RidgeRampBlock) {
+                Direction dir = (state.getValue(com.ndrsbox.rampblocks.block.RidgeRampBlock.FACING).getAxis() == Direction.Axis.X)
+                        ? Direction.EAST : Direction.NORTH;
+                boolean flipY = state.getValue(com.ndrsbox.rampblocks.block.RidgeRampBlock.HALF) == Half.TOP;
+                drawRidgeEdges(pose, consumer, dir, flipY, color, width);
             }
         });
     }
@@ -114,6 +119,23 @@ public final class RampOutlineRenderer {
         line(pose, consumer, Direction.NORTH, flipY, false, color, width, 1, 0, 0,  0.5f, 1, 0.5f);
         line(pose, consumer, Direction.NORTH, flipY, false, color, width, 1, 0, 1,  0.5f, 1, 0.5f);
         line(pose, consumer, Direction.NORTH, flipY, false, color, width, 0, 0, 1,  0.5f, 1, 0.5f);
+    }
+
+    private static void drawRidgeEdges(
+            PoseStack.Pose pose, VertexConsumer consumer, Direction dir, boolean flipY, int color, float width
+    ) {
+        // Base square (Y = 0 before flipY)
+        line(pose, consumer, dir, flipY, false, color, width, 0, 0, 0,  1, 0, 0);
+        line(pose, consumer, dir, flipY, false, color, width, 1, 0, 0,  1, 0, 1);
+        line(pose, consumer, dir, flipY, false, color, width, 1, 0, 1,  0, 0, 1);
+        line(pose, consumer, dir, flipY, false, color, width, 0, 0, 1,  0, 0, 0);
+        // Front (Z = 0) and Back (Z = 1) triangular gable edges
+        line(pose, consumer, dir, flipY, false, color, width, 0, 0, 0,  0.5f, 1, 0);
+        line(pose, consumer, dir, flipY, false, color, width, 1, 0, 0,  0.5f, 1, 0);
+        line(pose, consumer, dir, flipY, false, color, width, 0, 0, 1,  0.5f, 1, 1);
+        line(pose, consumer, dir, flipY, false, color, width, 1, 0, 1,  0.5f, 1, 1);
+        // Top center ridge line (from Z = 0 to Z = 1)
+        line(pose, consumer, dir, flipY, false, color, width, 0.5f, 1, 0,  0.5f, 1, 1);
     }
 
     private static void drawWallSpikeEdges(

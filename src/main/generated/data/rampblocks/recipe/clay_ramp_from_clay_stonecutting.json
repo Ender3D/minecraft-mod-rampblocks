@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:clay",
-  "result": {
-    "id": "rampblocks:clay_ramp"
-  }
-}

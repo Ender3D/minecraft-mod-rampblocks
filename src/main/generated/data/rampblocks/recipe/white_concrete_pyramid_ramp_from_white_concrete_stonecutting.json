@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:white_concrete",
-  "result": {
-    "id": "rampblocks:white_concrete_pyramid_ramp"
-  }
-}

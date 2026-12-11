@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:white_glazed_terracotta",
-  "result": {
-    "id": "rampblocks:white_glazed_terracotta_vertical_ramp"
-  }
-}

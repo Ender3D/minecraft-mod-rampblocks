@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:chiseled_copper",
-  "result": {
-    "id": "rampblocks:chiseled_copper_gentle_ramp"
-  }
-}

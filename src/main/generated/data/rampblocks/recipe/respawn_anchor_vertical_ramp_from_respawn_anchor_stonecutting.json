@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:respawn_anchor",
-  "result": {
-    "id": "rampblocks:respawn_anchor_vertical_ramp"
-  }
-}

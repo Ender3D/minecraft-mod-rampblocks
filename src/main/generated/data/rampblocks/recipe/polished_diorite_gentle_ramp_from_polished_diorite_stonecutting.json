@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:polished_diorite",
-  "result": {
-    "id": "rampblocks:polished_diorite_gentle_ramp"
-  }
-}

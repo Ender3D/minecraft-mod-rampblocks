@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:cracked_polished_blackstone_bricks",
-  "result": {
-    "id": "rampblocks:cracked_polished_blackstone_bricks_gentle_ramp"
-  }
-}

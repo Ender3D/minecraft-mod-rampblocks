@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:warped_planks",
-  "result": {
-    "id": "rampblocks:warped_planks_vertical_ramp"
-  }
-}

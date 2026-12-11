@@ -107,6 +107,32 @@ public final class RampMeshBuilder {
         emitTri(emitter, Direction.NORTH, flipY, false, sideSprite, Direction.WEST,  tintIndex, true, 0, 0, 1,  0.5f, 1, 0.5f,  0, 0, 0);
     }
 
+    public static void emitRidgeRamp(
+            QuadEmitter emitter, Direction facing, Half half,
+            TextureAtlasSprite topSprite, TextureAtlasSprite bottomSprite, TextureAtlasSprite sideSprite,
+            int tintIndex
+    ) {
+        boolean flipY = (half == Half.TOP);
+        // Canonical Z-axis ridge: flat ends at Z = 0 (North) and Z = 1 (South), sloped sides facing West and East
+        Direction dir = (facing.getAxis() == Direction.Axis.X) ? Direction.EAST : Direction.NORTH;
+
+        // Full base (bottom when BOTTOM, top when TOP)
+        emitQuad(emitter, dir, flipY, false, flipY ? topSprite : bottomSprite, Direction.DOWN, tintIndex, false,
+                0, 0, 1,  0, 0, 0,  1, 0, 0,  1, 0, 1);
+
+        // Front (Z = 0) and Back (Z = 1) flat triangular gable ends with planar UVs
+        emitTri(emitter, dir, flipY, false, sideSprite, Direction.NORTH, tintIndex, true,
+                0, 0, 0,  0.5f, 1, 0,  1, 0, 0);
+        emitTri(emitter, dir, flipY, false, sideSprite, Direction.SOUTH, tintIndex, true,
+                1, 0, 1,  0.5f, 1, 1,  0, 0, 1);
+
+        // Left (West, X = 0 -> 0.5) and Right (East, X = 1 -> 0.5) sloped roof faces
+        emitQuad(emitter, dir, flipY, false, topSprite, Direction.UP, tintIndex, false,
+                0, 0, 1,  0.5f, 1, 1,  0.5f, 1, 0,  0, 0, 0);
+        emitQuad(emitter, dir, flipY, false, topSprite, Direction.UP, tintIndex, false,
+                1, 0, 0,  0.5f, 1, 0,  0.5f, 1, 1,  1, 0, 1);
+    }
+
     public static void emitGentleRamp(
             QuadEmitter emitter, Direction facing, Half half, GentleRampBlock.Part part, StairsShape shape,
             TextureAtlasSprite topSprite, TextureAtlasSprite bottomSprite, TextureAtlasSprite sideSprite,

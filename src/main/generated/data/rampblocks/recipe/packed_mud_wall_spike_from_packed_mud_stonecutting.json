@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:packed_mud",
-  "result": {
-    "id": "rampblocks:packed_mud_wall_spike"
-  }
-}

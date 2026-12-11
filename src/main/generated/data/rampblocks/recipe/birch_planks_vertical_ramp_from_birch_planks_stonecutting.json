@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:birch_planks",
-  "result": {
-    "id": "rampblocks:birch_planks_vertical_ramp"
-  }
-}

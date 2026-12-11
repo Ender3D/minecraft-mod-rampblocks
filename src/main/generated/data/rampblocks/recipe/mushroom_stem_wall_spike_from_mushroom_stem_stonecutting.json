@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:mushroom_stem",
-  "result": {
-    "id": "rampblocks:mushroom_stem_wall_spike"
-  }
-}

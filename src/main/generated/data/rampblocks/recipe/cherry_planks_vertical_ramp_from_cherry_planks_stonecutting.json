@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:cherry_planks",
-  "result": {
-    "id": "rampblocks:cherry_planks_vertical_ramp"
-  }
-}

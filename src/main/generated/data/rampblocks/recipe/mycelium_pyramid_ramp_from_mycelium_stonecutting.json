@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:mycelium",
-  "result": {
-    "id": "rampblocks:mycelium_pyramid_ramp"
-  }
-}

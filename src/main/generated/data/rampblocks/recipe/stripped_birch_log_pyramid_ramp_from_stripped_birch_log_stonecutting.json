@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:stripped_birch_log",
-  "result": {
-    "id": "rampblocks:stripped_birch_log_pyramid_ramp"
-  }
-}

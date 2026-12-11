@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:ochre_froglight",
-  "result": {
-    "id": "rampblocks:ochre_froglight_ramp"
-  }
-}

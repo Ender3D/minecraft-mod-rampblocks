@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:nether_wart_block",
-  "result": {
-    "id": "rampblocks:nether_wart_block_vertical_ramp"
-  }
-}

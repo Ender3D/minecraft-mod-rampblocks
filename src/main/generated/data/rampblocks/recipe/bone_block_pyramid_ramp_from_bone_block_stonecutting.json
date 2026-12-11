@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:bone_block",
-  "result": {
-    "id": "rampblocks:bone_block_pyramid_ramp"
-  }
-}

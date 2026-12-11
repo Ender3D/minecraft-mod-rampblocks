@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:crimson_hyphae",
-  "result": {
-    "id": "rampblocks:crimson_hyphae_wall_spike"
-  }
-}

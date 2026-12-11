@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:chiseled_red_sandstone",
-  "result": {
-    "id": "rampblocks:chiseled_red_sandstone_vertical_ramp"
-  }
-}

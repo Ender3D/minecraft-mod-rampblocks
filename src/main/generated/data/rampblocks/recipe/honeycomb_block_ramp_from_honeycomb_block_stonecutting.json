@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:honeycomb_block",
-  "result": {
-    "id": "rampblocks:honeycomb_block_ramp"
-  }
-}

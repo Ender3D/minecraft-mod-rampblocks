@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:packed_ice",
-  "result": {
-    "id": "rampblocks:packed_ice_wall_spike"
-  }
-}

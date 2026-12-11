@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:verdant_froglight",
-  "result": {
-    "id": "rampblocks:verdant_froglight_vertical_ramp"
-  }
-}

@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:sculk",
-  "result": {
-    "id": "rampblocks:sculk_gentle_ramp"
-  }
-}

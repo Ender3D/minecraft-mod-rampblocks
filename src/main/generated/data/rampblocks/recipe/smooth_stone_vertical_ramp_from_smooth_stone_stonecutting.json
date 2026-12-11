@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:smooth_stone",
-  "result": {
-    "id": "rampblocks:smooth_stone_vertical_ramp"
-  }
-}

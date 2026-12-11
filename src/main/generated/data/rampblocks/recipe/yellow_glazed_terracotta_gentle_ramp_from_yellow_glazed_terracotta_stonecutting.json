@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:yellow_glazed_terracotta",
-  "result": {
-    "id": "rampblocks:yellow_glazed_terracotta_gentle_ramp"
-  }
-}

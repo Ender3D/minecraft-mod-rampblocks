@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:blue_terracotta",
-  "result": {
-    "id": "rampblocks:blue_terracotta_wall_spike"
-  }
-}

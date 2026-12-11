@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:iron_ore",
-  "result": {
-    "id": "rampblocks:iron_ore_wall_spike"
-  }
-}

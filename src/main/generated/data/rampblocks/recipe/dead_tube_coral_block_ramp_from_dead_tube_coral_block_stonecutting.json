@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:dead_tube_coral_block",
-  "result": {
-    "id": "rampblocks:dead_tube_coral_block_ramp"
-  }
-}

@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:sandstone",
-  "result": {
-    "id": "rampblocks:sandstone_gentle_ramp"
-  }
-}
