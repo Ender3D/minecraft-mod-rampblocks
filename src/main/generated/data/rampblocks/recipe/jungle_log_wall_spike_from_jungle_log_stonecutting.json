@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:jungle_log",
+  "result": {
+    "id": "rampblocks:jungle_log_wall_spike"
+  }
+}

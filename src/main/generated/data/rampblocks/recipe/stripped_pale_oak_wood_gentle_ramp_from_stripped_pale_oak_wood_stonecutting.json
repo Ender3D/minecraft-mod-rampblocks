@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:stripped_pale_oak_wood",
+  "result": {
+    "id": "rampblocks:stripped_pale_oak_wood_gentle_ramp"
+  }
+}

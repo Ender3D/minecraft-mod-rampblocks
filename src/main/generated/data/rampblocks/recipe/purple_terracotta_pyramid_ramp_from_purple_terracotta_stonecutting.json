@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:purple_terracotta",
+  "result": {
+    "id": "rampblocks:purple_terracotta_pyramid_ramp"
+  }
+}

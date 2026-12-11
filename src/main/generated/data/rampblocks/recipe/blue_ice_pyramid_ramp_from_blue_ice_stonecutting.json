@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:blue_ice",
+  "result": {
+    "id": "rampblocks:blue_ice_pyramid_ramp"
+  }
+}

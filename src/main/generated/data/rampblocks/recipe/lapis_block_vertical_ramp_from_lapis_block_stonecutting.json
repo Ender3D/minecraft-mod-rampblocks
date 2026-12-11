@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:lapis_block",
+  "result": {
+    "id": "rampblocks:lapis_block_vertical_ramp"
+  }
+}

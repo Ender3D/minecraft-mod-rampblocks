@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:deepslate_tiles",
+  "result": {
+    "id": "rampblocks:deepslate_tiles_gentle_ramp"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:coal_ore",
+  "result": {
+    "id": "rampblocks:coal_ore_vertical_ramp"
+  }
+}

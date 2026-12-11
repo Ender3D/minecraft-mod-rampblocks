@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "minecraft:wet_sponge"
+  },
+  "pattern": [
+    "  #",
+    "###"
+  ],
+  "result": {
+    "count": 6,
+    "id": "rampblocks:wet_sponge_gentle_ramp"
+  }
+}

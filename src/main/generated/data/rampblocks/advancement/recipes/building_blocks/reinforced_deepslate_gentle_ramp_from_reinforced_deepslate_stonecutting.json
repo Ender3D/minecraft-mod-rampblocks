@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_reinforced_deepslate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:reinforced_deepslate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "rampblocks:reinforced_deepslate_gentle_ramp_from_reinforced_deepslate_stonecutting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_reinforced_deepslate"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "rampblocks:reinforced_deepslate_gentle_ramp_from_reinforced_deepslate_stonecutting"
+    ]
+  }
+}

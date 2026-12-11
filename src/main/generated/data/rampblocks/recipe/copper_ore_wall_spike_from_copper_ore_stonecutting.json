@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:copper_ore",
+  "result": {
+    "id": "rampblocks:copper_ore_wall_spike"
+  }
+}

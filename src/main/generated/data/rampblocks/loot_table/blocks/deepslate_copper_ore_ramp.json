@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "rampblocks:deepslate_copper_ore_ramp"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

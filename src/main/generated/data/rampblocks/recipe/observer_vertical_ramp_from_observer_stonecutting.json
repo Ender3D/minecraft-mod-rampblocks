@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:observer",
+  "result": {
+    "id": "rampblocks:observer_vertical_ramp"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:melon",
+  "result": {
+    "id": "rampblocks:melon_wall_spike"
+  }
+}

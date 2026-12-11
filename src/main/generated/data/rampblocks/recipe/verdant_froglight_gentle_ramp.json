@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "minecraft:verdant_froglight"
+  },
+  "pattern": [
+    "  #",
+    "###"
+  ],
+  "result": {
+    "count": 6,
+    "id": "rampblocks:verdant_froglight_gentle_ramp"
+  }
+}

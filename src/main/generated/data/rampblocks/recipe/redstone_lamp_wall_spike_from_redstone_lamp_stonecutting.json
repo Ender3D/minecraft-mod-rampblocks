@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:redstone_lamp",
+  "result": {
+    "id": "rampblocks:redstone_lamp_wall_spike"
+  }
+}

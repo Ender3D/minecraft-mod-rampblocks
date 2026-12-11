@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "rampblocks:waxed_weathered_copper_bulb_ramp"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

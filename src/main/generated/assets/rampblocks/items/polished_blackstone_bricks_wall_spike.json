@@ -1,0 +1,11 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "rampblocks:item/ramp_base",
+    "model": {
+      "type": "rampblocks:ramp_item",
+      "block": "minecraft:polished_blackstone_bricks",
+      "shape": "wall_spike"
+    }
+  }
+}

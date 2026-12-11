@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:green_wool",
+  "result": {
+    "id": "rampblocks:green_wool_ramp"
+  }
+}

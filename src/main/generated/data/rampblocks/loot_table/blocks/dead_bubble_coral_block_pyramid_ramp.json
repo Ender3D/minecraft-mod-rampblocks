@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "rampblocks:dead_bubble_coral_block_pyramid_ramp"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

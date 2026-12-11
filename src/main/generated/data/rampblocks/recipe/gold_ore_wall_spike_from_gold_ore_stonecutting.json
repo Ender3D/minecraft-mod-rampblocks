@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:gold_ore",
+  "result": {
+    "id": "rampblocks:gold_ore_wall_spike"
+  }
+}

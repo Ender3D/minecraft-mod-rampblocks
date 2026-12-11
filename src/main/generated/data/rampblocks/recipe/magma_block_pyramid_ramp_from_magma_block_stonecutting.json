@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:magma_block",
+  "result": {
+    "id": "rampblocks:magma_block_pyramid_ramp"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:emerald_ore",
+  "result": {
+    "id": "rampblocks:emerald_ore_pyramid_ramp"
+  }
+}

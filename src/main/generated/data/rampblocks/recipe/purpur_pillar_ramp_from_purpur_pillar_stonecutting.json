@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:purpur_pillar",
+  "result": {
+    "id": "rampblocks:purpur_pillar_ramp"
+  }
+}

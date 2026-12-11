@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:deepslate_lapis_ore",
+  "result": {
+    "id": "rampblocks:deepslate_lapis_ore_pyramid_ramp"
+  }
+}

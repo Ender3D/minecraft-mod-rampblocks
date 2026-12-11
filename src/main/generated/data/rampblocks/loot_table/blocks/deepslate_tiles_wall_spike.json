@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "rampblocks:deepslate_tiles_wall_spike"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

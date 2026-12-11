@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:diamond_ore",
+  "result": {
+    "id": "rampblocks:diamond_ore_ramp"
+  }
+}

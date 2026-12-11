@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:deepslate_emerald_ore",
+  "result": {
+    "id": "rampblocks:deepslate_emerald_ore_wall_spike"
+  }
+}

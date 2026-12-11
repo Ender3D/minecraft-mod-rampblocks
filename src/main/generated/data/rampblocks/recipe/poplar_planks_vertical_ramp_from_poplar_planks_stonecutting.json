@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:poplar_planks",
+  "result": {
+    "id": "rampblocks:poplar_planks_vertical_ramp"
+  }
+}

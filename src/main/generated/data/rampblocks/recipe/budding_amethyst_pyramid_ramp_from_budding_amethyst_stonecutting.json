@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:budding_amethyst",
+  "result": {
+    "id": "rampblocks:budding_amethyst_pyramid_ramp"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "rampblocks:pale_oak_wood_pyramid_ramp"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

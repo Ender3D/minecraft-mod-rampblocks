@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:muddy_mangrove_roots",
+  "result": {
+    "id": "rampblocks:muddy_mangrove_roots_ramp"
+  }
+}

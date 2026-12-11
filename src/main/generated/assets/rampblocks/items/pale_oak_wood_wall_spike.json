@@ -1,0 +1,11 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "rampblocks:item/ramp_base",
+    "model": {
+      "type": "rampblocks:ramp_item",
+      "block": "minecraft:pale_oak_wood",
+      "shape": "wall_spike"
+    }
+  }
+}

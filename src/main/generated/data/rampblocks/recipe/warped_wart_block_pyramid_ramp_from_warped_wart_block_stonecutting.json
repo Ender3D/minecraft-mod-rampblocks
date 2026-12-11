@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:warped_wart_block",
+  "result": {
+    "id": "rampblocks:warped_wart_block_pyramid_ramp"
+  }
+}

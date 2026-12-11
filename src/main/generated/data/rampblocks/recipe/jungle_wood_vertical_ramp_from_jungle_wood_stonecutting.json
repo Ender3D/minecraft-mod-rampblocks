@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:jungle_wood",
+  "result": {
+    "id": "rampblocks:jungle_wood_vertical_ramp"
+  }
+}

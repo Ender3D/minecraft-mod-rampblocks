@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:waxed_copper_bulb",
+  "result": {
+    "id": "rampblocks:waxed_copper_bulb_vertical_ramp"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:sculk",
+  "result": {
+    "id": "rampblocks:sculk_vertical_ramp"
+  }
+}

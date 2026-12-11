@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:lodestone",
+  "result": {
+    "id": "rampblocks:lodestone_vertical_ramp"
+  }
+}

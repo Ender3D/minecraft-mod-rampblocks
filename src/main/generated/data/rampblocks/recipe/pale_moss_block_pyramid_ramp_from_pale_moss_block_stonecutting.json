@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:pale_moss_block",
+  "result": {
+    "id": "rampblocks:pale_moss_block_pyramid_ramp"
+  }
+}

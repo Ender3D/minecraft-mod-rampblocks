@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:nether_quartz_ore",
+  "result": {
+    "id": "rampblocks:nether_quartz_ore_ramp"
+  }
+}

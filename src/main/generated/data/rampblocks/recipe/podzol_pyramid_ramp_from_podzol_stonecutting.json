@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:podzol",
+  "result": {
+    "id": "rampblocks:podzol_pyramid_ramp"
+  }
+}

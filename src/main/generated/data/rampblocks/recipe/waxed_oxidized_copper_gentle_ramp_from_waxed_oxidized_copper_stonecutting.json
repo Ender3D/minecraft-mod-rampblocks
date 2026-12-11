@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:waxed_oxidized_copper",
+  "result": {
+    "id": "rampblocks:waxed_oxidized_copper_gentle_ramp"
+  }
+}

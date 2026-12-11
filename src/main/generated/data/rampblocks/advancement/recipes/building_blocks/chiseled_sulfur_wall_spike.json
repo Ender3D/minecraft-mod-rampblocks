@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_chiseled_sulfur": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:chiseled_sulfur"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "rampblocks:chiseled_sulfur_wall_spike"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_chiseled_sulfur"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "rampblocks:chiseled_sulfur_wall_spike"
+    ]
+  }
+}
