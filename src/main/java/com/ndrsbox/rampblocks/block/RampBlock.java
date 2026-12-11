@@ -69,10 +69,32 @@ public class RampBlock extends Block implements SimpleWaterloggedBlock {
     public boolean useShapeForLightOcclusion(BlockState state) {
         return true;
     }
+
+    @Override
+    protected boolean canBeReplaced(BlockState state, BlockPlaceContext context) {
+        if (!context.isSecondaryUseActive()
+                && state.getValue(SHAPE) == StairsShape.STRAIGHT
+                && context.getItemInHand().is(this.asItem())) {
+            if (context.replacingClickedOnBlock()) {
+                Direction clicked = context.getClickedFace();
+                Direction slopeFace = state.getValue(FACING).getOpposite();
+                Direction verticalFace = (state.getValue(HALF) == Half.BOTTOM) ? Direction.UP : Direction.DOWN;
+                return clicked == slopeFace || clicked == verticalFace;
+            }
+            return true;
+        }
+        return super.canBeReplaced(state, context);
+    }
+
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        Direction clickedFace = context.getClickedFace();
         BlockPos pos = context.getClickedPos();
+        BlockState existing = context.getLevel().getBlockState(pos);
+        if (existing.is(this)) {
+            return this.baseBlock.defaultBlockState();
+        }
+
+        Direction clickedFace = context.getClickedFace();
         FluidState fluid = context.getLevel().getFluidState(pos);
 
         Half half = (clickedFace == Direction.DOWN || (clickedFace != Direction.UP && context.getClickLocation().y - pos.getY() > 0.5))

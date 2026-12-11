@@ -42,7 +42,9 @@ public class LevelRendererMixin {
                 || b instanceof PyramidRampBlock
                 || b instanceof GentleRampBlock
                 || b instanceof com.ndrsbox.rampblocks.block.WallSpikeBlock
-                || b instanceof com.ndrsbox.rampblocks.block.RidgeRampBlock) {
+                || b instanceof com.ndrsbox.rampblocks.block.RidgeRampBlock
+                || b instanceof com.ndrsbox.rampblocks.block.HalfVerticalRampBlock
+                ) {
             RampOutlineRenderer.submitRampOutline(
                     poseStack,
                     submitNodeCollector,

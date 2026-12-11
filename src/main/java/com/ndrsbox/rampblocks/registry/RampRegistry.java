@@ -105,6 +105,8 @@ public final class RampRegistry {
                     props -> new com.ndrsbox.rampblocks.block.WallSpikeBlock(baseBlock, props));
             registerVariant(baseBlock, baseId, path + "_ridge_ramp", "ridge_ramp", " Ridge Cap",
                     props -> new com.ndrsbox.rampblocks.block.RidgeRampBlock(baseBlock, props));
+            registerVariant(baseBlock, baseId, path + "_half_vertical_ramp", "half_vertical_ramp", " Half Vertical Ramp",
+                    props -> new com.ndrsbox.rampblocks.block.HalfVerticalRampBlock(baseBlock, props));
         }
 
 
@@ -113,11 +115,11 @@ public final class RampRegistry {
         registerTab(RAMP_TAB_KEY, "Ramp Blocks", Blocks.OAK_PLANKS, List.of("ramp"));
 
         // Tab 2: Gentle Ramps + Vertical Ramps (grouped by shape)
-        registerTab(RAMP_SLOPES_TAB_KEY, "Ramp Slopes & Walls", Blocks.OAK_PLANKS, List.of("gentle_ramp", "vertical_ramp"));
+        //registerTab(RAMP_SLOPES_TAB_KEY, "Ramp Slopes & Walls", Blocks.OAK_PLANKS, List.of("gentle_ramp", "vertical_ramp"));
+        registerTab(RAMP_SLOPES_TAB_KEY, "Ramp Slopes & Walls", Blocks.OAK_PLANKS, List.of("gentle_ramp", "vertical_ramp", "half_vertical_ramp"));
 
         // Tab 3: Ridge Ramps + Pyramid Caps + Wall Spikes (grouped by shape)
         registerTab(RAMP_CAPS_TAB_KEY, "Ramp Caps & Spikes", Blocks.STONE_BRICKS, List.of("ridge_ramp", "pyramid_ramp", "wall_spike"));
-
 
     }
 

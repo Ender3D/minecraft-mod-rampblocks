@@ -206,6 +206,18 @@ public class RampDataGenerator implements DataGeneratorEntrypoint {
                                     .define('#', base)
                                     .unlockedBy(getHasName(base), has(base))
                                     .save(this.output);
+                            case "half_vertical_ramp" -> shaped(RecipeCategory.BUILDING_BLOCKS, ramp, 8)
+                                    .pattern("## ")
+                                    .pattern("#  ")
+                                    .define('#', base)
+                                    .unlockedBy(getHasName(base), has(base))
+                                    .save(this.output);
+                            case "quarter_ramp" -> shaped(RecipeCategory.BUILDING_BLOCKS, ramp, 8)
+                                    .pattern("# ")
+                                    .pattern("##")
+                                    .define('#', base)
+                                    .unlockedBy(getHasName(base), has(base))
+                                    .save(this.output);
                             default -> shaped(RecipeCategory.BUILDING_BLOCKS, ramp, 6)
                                     .pattern("#  ")
                                     .pattern("## ")

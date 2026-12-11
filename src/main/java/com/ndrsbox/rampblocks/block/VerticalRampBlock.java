@@ -67,22 +67,43 @@ public class VerticalRampBlock extends Block implements SimpleWaterloggedBlock {
     }
 
     @Override
+    protected boolean canBeReplaced(BlockState state, BlockPlaceContext context) {
+        if (!context.isSecondaryUseActive() && context.getItemInHand().is(this.asItem())) {
+            if (context.replacingClickedOnBlock()) {
+                Direction clicked = context.getClickedFace();
+                Direction facing = state.getValue(FACING);
+                // Canonical NORTH has solid SE (+X, +Z), so its two diagonal faces point NORTH (-Z) and WEST (-X)
+                Direction diag1 = facing;
+                Direction diag2 = facing.getCounterClockWise();
+                return clicked == diag1 || clicked == diag2;
+            }
+            return true;
+        }
+        return super.canBeReplaced(state, context);
+    }
+
+    @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         BlockPos pos = context.getClickedPos();
+        BlockState existing = context.getLevel().getBlockState(pos);
+        if (existing.is(this)) {
+            return this.baseBlock.defaultBlockState();
+        }
+
         Vec3 hit = context.getClickLocation().subtract(pos.getX(), pos.getY(), pos.getZ());
         FluidState fluid = context.getLevel().getFluidState(pos);
 
-        // Pick the quadrant closest to where the player clicked
         Direction facing;
-        if (hit.x >= 0.5 && hit.z >= 0.5) facing = Direction.NORTH;      // Solid SE corner
-        else if (hit.x < 0.5 && hit.z >= 0.5) facing = Direction.EAST;  // Solid SW corner
-        else if (hit.x < 0.5 && hit.z < 0.5) facing = Direction.SOUTH;  // Solid NW corner
-        else facing = Direction.WEST;                                   // Solid NE corner
+        if (hit.x >= 0.5 && hit.z >= 0.5) facing = Direction.NORTH;
+        else if (hit.x < 0.5 && hit.z >= 0.5) facing = Direction.EAST;
+        else if (hit.x < 0.5 && hit.z < 0.5) facing = Direction.SOUTH;
+        else facing = Direction.WEST;
 
         return this.defaultBlockState()
                 .setValue(FACING, facing)
                 .setValue(WATERLOGGED, fluid.getType() == Fluids.WATER);
     }
+
 
     @Override
     protected BlockState updateShape(

@@ -68,6 +68,7 @@ public class RampSpecialItemRenderer implements NoDataSpecialModelRenderer {
             switch (this.shape) {
                 case "pyramid_ramp" -> emitPyramidItem(consumer, mat, bottom, side, topColor, light, overlay);
                 case "gentle_ramp" -> emitGentleItem(consumer, mat, top, bottom, side, topColor, light, overlay);
+                case "half_vertical_ramp" -> emitHalfVerticalItem(consumer, mat, top, bottom, side, topColor, light, overlay);
                 case "vertical_ramp" -> {
                     Matrix4f verticalMat = new Matrix4f(mat)
                             .translate(0.5f, 0.5f, 0.5f)
@@ -160,6 +161,17 @@ public class RampSpecialItemRenderer implements NoDataSpecialModelRenderer {
         quad(c, mat, side, -1, light, overlay, 0,0,1, 0,1, 0.5f,0.5f,0, 0.5f,0, 0.5f,0.5f,0, 0.5f,0, 0,1,1, 1,1, -0.7f,0,-0.7f);
         // Right slope (X = 1)
         quad(c, mat, side, -1, light, overlay, 1,1,1, 0,1, 0.5f,0.5f,0, 0.5f,0, 0.5f,0.5f,0, 0.5f,0, 1,0,1, 1,1, 0.7f,0,-0.7f);
+    }
+
+    private static void emitHalfVerticalItem(
+            VertexConsumer c, Matrix4f mat, TextureAtlasSprite top, TextureAtlasSprite bottom, TextureAtlasSprite side,
+            int topColor, int light, int overlay
+    ) {
+        quad(c, mat, top, topColor, light, overlay, 1,1,1, 1,1, 1,1,0.5f, 1,0.5f, 0.5f,1,1, 0.5f,1, 0.5f,1,1, 0.5f,1, 0,1,0);
+        quad(c, mat, bottom, -1, light, overlay, 1,0,1, 1,1, 0.5f,0,1, 0.5f,1, 1,0,0.5f, 1,0.5f, 1,0,0.5f, 1,0.5f, 0,-1,0);
+        quad(c, mat, side, -1, light, overlay, 1,1,1, 0.5f,0, 1,0,1, 0.5f,1, 1,0,0.5f, 1,1, 1,1,0.5f, 1,0, 1,0,0);
+        quad(c, mat, side, -1, light, overlay, 0.5f,1,1, 0.5f,0, 0.5f,0,1, 0.5f,1, 1,0,1, 1,1, 1,1,1, 1,0, 0,0,1);
+        quad(c, mat, side, -1, light, overlay, 1,1,0.5f, 0,0, 1,0,0.5f, 0,1, 0.5f,0,1, 0.7f,1, 0.5f,1,1, 0.7f,0, -0.7f,0,-0.7f);
     }
 
     private static void emitGentleItem(

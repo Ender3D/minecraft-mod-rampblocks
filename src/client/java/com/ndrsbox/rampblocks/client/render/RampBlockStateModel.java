@@ -94,6 +94,13 @@ public class RampBlockStateModel implements BlockStateModel, FabricBlockStateMod
                     state.getValue(com.ndrsbox.rampblocks.block.RidgeRampBlock.HALF),
                     topSprite, bottomSprite, sideSprite, tintIndex
             );
+        }else if (block instanceof com.ndrsbox.rampblocks.block.HalfVerticalRampBlock) {
+            RampMeshBuilder.emitHalfVerticalRamp(
+                    emitter,
+                    state.getValue(com.ndrsbox.rampblocks.block.HalfVerticalRampBlock.FACING),
+                    state.getValue(com.ndrsbox.rampblocks.block.HalfVerticalRampBlock.MIRRORED),
+                    topSprite, bottomSprite, sideSprite, tintIndex
+            );
         }
     }
 

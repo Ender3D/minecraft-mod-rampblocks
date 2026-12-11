@@ -223,7 +223,6 @@ public final class RampMeshBuilder {
         }
     }
 
-
     public static void emitWallSpike(
             QuadEmitter emitter, Direction facing,
             TextureAtlasSprite topSprite, TextureAtlasSprite bottomSprite, TextureAtlasSprite sideSprite,
@@ -239,6 +238,70 @@ public final class RampMeshBuilder {
                 0, 1, 1,  0.5f, 0.5f, 0.0f,  0, 0, 1);
         emitTri(emitter, facing, false, false, sideSprite, Direction.EAST, tintIndex, true,
                 1, 0, 1,  0.5f, 0.5f, 0.0f,  1, 1, 1);
+    }
+
+    public static void emitHalfVerticalRamp(
+            QuadEmitter emitter, Direction facing, boolean mirrored,
+            TextureAtlasSprite topSprite, TextureAtlasSprite bottomSprite, TextureAtlasSprite sideSprite,
+            int tintIndex
+    ) {
+        if (!mirrored) {
+            // Triangle: (1, 1), (1, 0), (0.5, 0.5)
+            emitTri(emitter, facing, false, false, topSprite, Direction.UP, tintIndex, false,
+                    1, 1, 1,  1, 1, 0,  0.5f, 1, 0.5f);
+            emitTri(emitter, facing, false, false, bottomSprite, Direction.DOWN, tintIndex, false,
+                    1, 0, 1,  0.5f, 0, 0.5f,  1, 0, 0);
+            // Full East wall (X = 1, Z: 0..1)
+            emitQuad(emitter, facing, false, false, sideSprite, Direction.EAST, tintIndex, true,
+                    1, 1, 1,  1, 0, 1,  1, 0, 0,  1, 1, 0);
+            // Perpendicular cut from (0.5, y, 0.5) to (1, y, 1)
+            emitQuad(emitter, facing, false, false, sideSprite, Direction.SOUTH, tintIndex, false,
+                    0.5f, 1, 0.5f,  0.5f, 0, 0.5f,  1, 0, 1,  1, 1, 1);
+            // 45-degree diagonal from (1, y, 0) to (0.5, y, 0.5)
+            emitQuad(emitter, facing, false, false, sideSprite, Direction.NORTH, tintIndex, false,
+                    1, 1, 0,  1, 0, 0,  0.5f, 0, 0.5f,  0.5f, 1, 0.5f);
+        } else {
+            // Triangle: (1, 1), (0.5, 0.5), (0, 1)
+            emitTri(emitter, facing, false, false, topSprite, Direction.UP, tintIndex, false,
+                    1, 1, 1,  0.5f, 1, 0.5f,  0, 1, 1);
+            emitTri(emitter, facing, false, false, bottomSprite, Direction.DOWN, tintIndex, false,
+                    1, 0, 1,  0, 0, 1,  0.5f, 0, 0.5f);
+            // Full South wall (Z = 1, X: 0..1)
+            emitQuad(emitter, facing, false, false, sideSprite, Direction.SOUTH, tintIndex, true,
+                    0, 1, 1,  0, 0, 1,  1, 0, 1,  1, 1, 1);
+            // Perpendicular cut from (1, y, 1) to (0.5, y, 0.5)
+            emitQuad(emitter, facing, false, false, sideSprite, Direction.EAST, tintIndex, false,
+                    1, 1, 1,  1, 0, 1,  0.5f, 0, 0.5f,  0.5f, 1, 0.5f);
+            // 45-degree diagonal from (0.5, y, 0.5) to (0, y, 1)
+            emitQuad(emitter, facing, false, false, sideSprite, Direction.WEST, tintIndex, false,
+                    0.5f, 1, 0.5f,  0.5f, 0, 0.5f,  0, 0, 1,  0, 1, 1);
+        }
+    }
+
+    public static void emitQuarterRamp(
+            QuadEmitter emitter, Direction facing, Half half, boolean mirrored,
+            TextureAtlasSprite topSprite, TextureAtlasSprite bottomSprite, TextureAtlasSprite sideSprite,
+            int tintIndex
+    ) {
+        Direction canonical = facing.getOpposite();
+        boolean flipY = (half == Half.TOP);
+        float z0 = mirrored ? 0.0f : 0.5f;
+        float z1 = mirrored ? 0.5f : 1.0f;
+
+        // 0.5-deep bottom base
+        emitQuad(emitter, canonical, flipY, false, bottomSprite, Direction.DOWN, tintIndex, false,
+                0, 0, z1,  0, 0, z0,  1, 0, z0,  1, 0, z1);
+        // 0.5-tall back wall (at z1)
+        emitQuad(emitter, canonical, flipY, false, sideSprite, Direction.SOUTH, tintIndex, true,
+                0, 0.5f, z1,  0, 0, z1,  1, 0, z1,  1, 0.5f, z1);
+        // 45-degree sloped face (from z0, y=0 to z1, y=0.5)
+        emitQuad(emitter, canonical, flipY, false, topSprite, Direction.UP, tintIndex, false,
+                0, 0, z0,  0, 0.5f, z1,  1, 0.5f, z1,  1, 0, z0);
+        // West & East 0.5 x 0.5 side triangles
+        emitTri(emitter, canonical, flipY, false, sideSprite, Direction.WEST, tintIndex, true,
+                0, 0, z0,  0, 0, z1,  0, 0.5f, z1);
+        emitTri(emitter, canonical, flipY, false, sideSprite, Direction.EAST, tintIndex, true,
+                1, 0.5f, z1,  1, 0, z1,  1, 0, z0);
     }
 
     private static void emitQuad(

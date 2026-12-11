@@ -49,6 +49,13 @@ public final class RampOutlineRenderer {
                         ? Direction.EAST : Direction.NORTH;
                 boolean flipY = state.getValue(com.ndrsbox.rampblocks.block.RidgeRampBlock.HALF) == Half.TOP;
                 drawRidgeEdges(pose, consumer, dir, flipY, color, width);
+            }else if (block instanceof com.ndrsbox.rampblocks.block.HalfVerticalRampBlock) {
+                drawHalfVerticalEdges(
+                        pose, consumer,
+                        state.getValue(com.ndrsbox.rampblocks.block.HalfVerticalRampBlock.FACING),
+                        state.getValue(com.ndrsbox.rampblocks.block.HalfVerticalRampBlock.MIRRORED),
+                        color, width
+                );
             }
         });
     }
@@ -151,6 +158,22 @@ public final class RampOutlineRenderer {
         line(pose, consumer, facing, false, false, color, width, 1, 0, 1,  0.5f, 0.5f, 0.0f);
         line(pose, consumer, facing, false, false, color, width, 1, 1, 1,  0.5f, 0.5f, 0.0f);
         line(pose, consumer, facing, false, false, color, width, 0, 1, 1,  0.5f, 0.5f, 0.0f);
+    }
+
+    private static void drawHalfVerticalEdges(
+            PoseStack.Pose pose, VertexConsumer consumer, Direction facing, boolean mirrored, int color, float width
+    ) {
+        float px = mirrored ? 0.0f : 1.0f;
+        float pz = mirrored ? 1.0f : 0.0f;
+
+        for (float y : new float[]{0.0f, 1.0f}) {
+            line(pose, consumer, facing, false, false, color, width, 1, y, 1,     px, y, pz);
+            line(pose, consumer, facing, false, false, color, width, px, y, pz,   0.5f, y, 0.5f);
+            line(pose, consumer, facing, false, false, color, width, 0.5f, y, 0.5f, 1, y, 1);
+        }
+        line(pose, consumer, facing, false, false, color, width, 1, 0, 1,       1, 1, 1);
+        line(pose, consumer, facing, false, false, color, width, px, 0, pz,     px, 1, pz);
+        line(pose, consumer, facing, false, false, color, width, 0.5f, 0, 0.5f, 0.5f, 1, 0.5f);
     }
 
     private static void drawGentleEdges(
