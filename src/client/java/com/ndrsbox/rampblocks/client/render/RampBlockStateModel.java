@@ -78,6 +78,7 @@ public class RampBlockStateModel implements BlockStateModel, FabricBlockStateMod
                     state.getValue(GentleRampBlock.FACING),
                     state.getValue(GentleRampBlock.HALF),
                     state.getValue(GentleRampBlock.PART),
+                    state.getValue(GentleRampBlock.SHAPE),
                     topSprite, bottomSprite, sideSprite, tintIndex
             );
         }else if (block instanceof com.ndrsbox.rampblocks.block.WallSpikeBlock) {
