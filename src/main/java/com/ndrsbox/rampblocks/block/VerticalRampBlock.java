@@ -3,6 +3,7 @@ package com.ndrsbox.rampblocks.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
@@ -45,6 +46,34 @@ public class VerticalRampBlock extends Block implements SimpleWaterloggedBlock {
     public Block getBaseBlock() {
         return this.baseBlock;
     }
+
+    @Override
+    protected net.minecraft.world.InteractionResult useItemOn(
+            ItemStack stack, BlockState state, net.minecraft.world.level.Level level, BlockPos pos,
+            net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand,
+            net.minecraft.world.phys.BlockHitResult hit
+    ) {
+        if (stack.getItem() instanceof net.minecraft.world.item.BlockItem bi
+                && bi.getBlock() instanceof VerticalRampBlock otherVertical
+                && otherVertical.getBaseBlock() != this.baseBlock) {
+            if (!level.isClientSide()) {
+                BlockState combinedState = com.ndrsbox.rampblocks.registry.RampRegistry.COMBINED_VERTICAL_RAMP_BLOCK
+                        .defaultBlockState()
+                        .setValue(CombinedVerticalRampBlock.FACING, state.getValue(FACING));
+
+                level.setBlock(pos, combinedState, Block.UPDATE_ALL);
+                if (level.getBlockEntity(pos) instanceof com.ndrsbox.rampblocks.block.entity.CombinedBlockEntity be) {
+                    be.setMaterials(this.baseBlock, otherVertical.getBaseBlock(), false);
+                }
+                if (!player.isCreative()) {
+                    stack.shrink(1);
+                }
+            }
+            return net.minecraft.world.InteractionResult.SUCCESS;
+        }
+        return super.useItemOn(stack, state, level, pos, player, hand, hit);
+    }
+
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

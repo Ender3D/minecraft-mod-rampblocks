@@ -44,6 +44,7 @@ public final class RampRegistry {
     private static final Map<Block, RampEntry> BY_RAMP_BLOCK = new LinkedHashMap<>();
 
     public static Block COMBINED_RAMP_BLOCK;
+    public static Block COMBINED_VERTICAL_RAMP_BLOCK;
     public static Block COMBINED_GLASS_RAMP_BLOCK;
     public static Block COMBINED_SLAB_BLOCK;
     public static net.minecraft.world.level.block.entity.BlockEntityType COMBINED_BLOCK_ENTITY;
@@ -161,6 +162,16 @@ public final class RampRegistry {
                 )
         );
 
+        Identifier combinedVerticalId = Identifier.fromNamespaceAndPath(Rampblocks.MOD_ID, "combined_vertical_ramp");
+        COMBINED_VERTICAL_RAMP_BLOCK = Registry.register(
+                BuiltInRegistries.BLOCK,
+                combinedVerticalId,
+                new com.ndrsbox.rampblocks.block.CombinedVerticalRampBlock(
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+                                .setId(ResourceKey.create(Registries.BLOCK, combinedVerticalId))
+                )
+        );
+
         Identifier combinedGlassRampId = Identifier.fromNamespaceAndPath(Rampblocks.MOD_ID, "combined_glass_ramp");
         COMBINED_GLASS_RAMP_BLOCK = Registry.register(
                 BuiltInRegistries.BLOCK,
@@ -189,7 +200,8 @@ public final class RampRegistry {
                         com.ndrsbox.rampblocks.block.entity.CombinedBlockEntity::new,
                         COMBINED_RAMP_BLOCK,
                         COMBINED_SLAB_BLOCK,
-                        COMBINED_GLASS_RAMP_BLOCK
+                        COMBINED_GLASS_RAMP_BLOCK,
+                        COMBINED_VERTICAL_RAMP_BLOCK
                 ).build()
         );
 

@@ -52,6 +52,10 @@ public class RampBlockStateModel implements BlockStateModel, FabricBlockStateMod
             emitCombinedSlab(emitter, blockView, pos, random);
             return;
         }
+        if (state.getBlock() instanceof com.ndrsbox.rampblocks.block.CombinedVerticalRampBlock) {
+            emitCombinedVerticalRamp(emitter, blockView, pos, state, random);
+            return;
+        }
 
         BlockState baseState = this.baseBlock.defaultBlockState();
         BlockStateModel baseModel = Minecraft.getInstance()
@@ -261,5 +265,39 @@ public class RampBlockStateModel implements BlockStateModel, FabricBlockStateMod
         );
     }
 
+    private void emitCombinedVerticalRamp(
+            QuadEmitter emitter, BlockAndTintGetter blockView, BlockPos pos,
+            BlockState state, RandomSource random
+    ) {
+        Block primaryBase = Blocks.OAK_PLANKS;
+        Block secondaryBase = Blocks.STONE_BRICKS;
+
+        if (blockView.getBlockEntityRenderData(pos) instanceof CombinedBlockEntity.RenderData data) {
+            primaryBase = data.primaryBlock();
+            secondaryBase = data.secondaryBlock();
+        }
+
+        Direction facing = state.getValue(com.ndrsbox.rampblocks.block.CombinedVerticalRampBlock.FACING);
+
+        BlockStateModel primaryModel = Minecraft.getInstance()
+                .getModelManager().getBlockStateModelSet().get(primaryBase.defaultBlockState());
+        RampMeshBuilder.emitVerticalRamp(
+                emitter, facing,
+                getSpriteForFace(primaryModel, Direction.UP, random),
+                getSpriteForFace(primaryModel, Direction.DOWN, random),
+                getSpriteForFace(primaryModel, Direction.NORTH, random),
+                (primaryBase == Blocks.GRASS_BLOCK) ? 0 : -1
+        );
+
+        BlockStateModel secondaryModel = Minecraft.getInstance()
+                .getModelManager().getBlockStateModelSet().get(secondaryBase.defaultBlockState());
+        RampMeshBuilder.emitVerticalRamp(
+                emitter, facing.getOpposite(),
+                getSpriteForFace(secondaryModel, Direction.UP, random),
+                getSpriteForFace(secondaryModel, Direction.DOWN, random),
+                getSpriteForFace(secondaryModel, Direction.NORTH, random),
+                (secondaryBase == Blocks.GRASS_BLOCK) ? 0 : -1
+        );
+    }
 
 }

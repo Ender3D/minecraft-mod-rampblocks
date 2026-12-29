@@ -40,6 +40,7 @@ public class RampblocksClient implements ClientModInitializer {
 			registerRampModel(pluginContext, RampRegistry.COMBINED_RAMP_BLOCK, Blocks.OAK_PLANKS);
 			registerRampModel(pluginContext, RampRegistry.COMBINED_SLAB_BLOCK, Blocks.OAK_SLAB);
 			registerRampModel(pluginContext, RampRegistry.COMBINED_GLASS_RAMP_BLOCK, Blocks.GLASS);
+			registerRampModel(pluginContext, RampRegistry.COMBINED_VERTICAL_RAMP_BLOCK, Blocks.OAK_PLANKS);
 		});
 
 		BlockColorRegistry.register(
@@ -76,7 +77,8 @@ public class RampblocksClient implements ClientModInitializer {
 				}),
 				RampRegistry.COMBINED_RAMP_BLOCK,
 				RampRegistry.COMBINED_SLAB_BLOCK,
-				RampRegistry.COMBINED_GLASS_RAMP_BLOCK
+				RampRegistry.COMBINED_GLASS_RAMP_BLOCK,
+				RampRegistry.COMBINED_VERTICAL_RAMP_BLOCK
 		);
 
 	}
