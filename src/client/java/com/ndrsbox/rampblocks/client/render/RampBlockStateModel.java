@@ -22,6 +22,11 @@ import java.util.function.Predicate;
 import com.ndrsbox.rampblocks.block.GentleRampBlock;
 import com.ndrsbox.rampblocks.block.PyramidRampBlock;
 import com.ndrsbox.rampblocks.block.VerticalRampBlock;
+import com.ndrsbox.rampblocks.block.CombinedRampBlock;
+import com.ndrsbox.rampblocks.block.CombinedSlabBlock;
+import com.ndrsbox.rampblocks.block.entity.CombinedBlockEntity;
+import net.minecraft.world.level.block.state.properties.Half;
+
 
 public class RampBlockStateModel implements BlockStateModel, FabricBlockStateModel {
     private final Block baseBlock;
@@ -39,6 +44,15 @@ public class RampBlockStateModel implements BlockStateModel, FabricBlockStateMod
             RandomSource random,
             Predicate<@Nullable Direction> cullTest
     ) {
+        if (state.getBlock() instanceof CombinedRampBlock) {
+            emitCombinedRamp(emitter, blockView, pos, state, random);
+            return;
+        }
+        if (state.getBlock() instanceof CombinedSlabBlock) {
+            emitCombinedSlab(emitter, blockView, pos, random);
+            return;
+        }
+
         BlockState baseState = this.baseBlock.defaultBlockState();
         BlockStateModel baseModel = Minecraft.getInstance()
                 .getModelManager()
@@ -50,6 +64,7 @@ public class RampBlockStateModel implements BlockStateModel, FabricBlockStateMod
         TextureAtlasSprite sideSprite = getSpriteForFace(baseModel, Direction.NORTH, random);
 
         int tintIndex = (this.baseBlock == Blocks.GRASS_BLOCK) ? 0 : -1;
+
 
         Block block = state.getBlock();
         if (block instanceof RampBlock) {
@@ -101,6 +116,21 @@ public class RampBlockStateModel implements BlockStateModel, FabricBlockStateMod
                     state.getValue(com.ndrsbox.rampblocks.block.HalfVerticalRampBlock.MIRRORED),
                     topSprite, bottomSprite, sideSprite, tintIndex
             );
+        }else if (block instanceof com.ndrsbox.rampblocks.block.RampPaneBlock) {
+            RampMeshBuilder.emitRampPane(
+                    emitter,
+                    state.getValue(com.ndrsbox.rampblocks.block.RampPaneBlock.FACING),
+                    state.getValue(com.ndrsbox.rampblocks.block.RampPaneBlock.HALF),
+                    topSprite, sideSprite, tintIndex
+            );
+        } else if (block instanceof com.ndrsbox.rampblocks.block.GablePaneBlock) {
+            RampMeshBuilder.emitGablePane(
+                    emitter,
+                    state.getValue(com.ndrsbox.rampblocks.block.GablePaneBlock.FACING),
+                    state.getValue(com.ndrsbox.rampblocks.block.GablePaneBlock.HALF),
+                    state.getValue(com.ndrsbox.rampblocks.block.GablePaneBlock.MIRRORED),
+                    topSprite, sideSprite, tintIndex
+            );
         }
     }
 
@@ -115,6 +145,7 @@ public class RampBlockStateModel implements BlockStateModel, FabricBlockStateMod
         }
         return model.particleMaterial().sprite();
     }
+
 
     @Override
     public void collectParts(RandomSource random, List<BlockStateModelPart> parts) {
@@ -138,5 +169,97 @@ public class RampBlockStateModel implements BlockStateModel, FabricBlockStateMod
                 .get(this.baseBlock.defaultBlockState())
                 .materialFlags();
     }
+
+    private void emitCombinedRamp(
+            QuadEmitter emitter, BlockAndTintGetter blockView, BlockPos pos,
+            BlockState state, RandomSource random
+    ) {
+        Block primaryBase = Blocks.OAK_PLANKS;
+        Block secondaryBase = Blocks.STONE_BRICKS;
+        boolean secondaryIsPane = false;
+
+        if (blockView.getBlockEntityRenderData(pos) instanceof CombinedBlockEntity.RenderData data) {
+            primaryBase = data.primaryBlock();
+            secondaryBase = data.secondaryBlock();
+            secondaryIsPane = data.secondaryIsPane();
+        }
+
+        Direction facing = state.getValue(CombinedRampBlock.FACING);
+        Half half = state.getValue(CombinedRampBlock.HALF);
+
+        BlockStateModel primaryModel = Minecraft.getInstance()
+                .getModelManager().getBlockStateModelSet().get(primaryBase.defaultBlockState());
+        RampMeshBuilder.emitRamp(
+                emitter, facing, half,
+                net.minecraft.world.level.block.state.properties.StairsShape.STRAIGHT,
+                getSpriteForFace(primaryModel, Direction.UP, random),
+                getSpriteForFace(primaryModel, Direction.DOWN, random),
+                getSpriteForFace(primaryModel, Direction.NORTH, random),
+                (primaryBase == Blocks.GRASS_BLOCK) ? 0 : -1
+        );
+
+        BlockStateModel secondaryModel = Minecraft.getInstance()
+                .getModelManager().getBlockStateModelSet().get(secondaryBase.defaultBlockState());
+        TextureAtlasSprite secTop = getSpriteForFace(secondaryModel, Direction.UP, random);
+        TextureAtlasSprite secBottom = getSpriteForFace(secondaryModel, Direction.DOWN, random);
+        TextureAtlasSprite secSide = getSpriteForFace(secondaryModel, Direction.NORTH, random);
+        int secTint = (secondaryBase == Blocks.GRASS_BLOCK) ? 0 : -1;
+        //int secTint = (secondaryIsPane || secondaryBase == Blocks.GRASS_BLOCK) ? 0 : -1;
+
+        Half oppHalf = (half == Half.BOTTOM) ? Half.TOP : Half.BOTTOM;
+
+        if (secondaryIsPane) {
+            Direction paneFacing = facing.getClockWise();
+            Direction canonical = paneFacing.getOpposite();
+            Direction unmirroredHigh = switch (canonical) {
+                case NORTH -> Direction.EAST;
+                case SOUTH -> Direction.WEST;
+                case EAST -> Direction.SOUTH;
+                case WEST -> Direction.NORTH;
+                default -> Direction.EAST;
+            };
+            boolean mirrored = (facing == unmirroredHigh);
+            RampMeshBuilder.emitGablePane(emitter, paneFacing, oppHalf, mirrored, secTop, secSide, secTint);
+        } else {
+            RampMeshBuilder.emitRamp(
+                    emitter, facing.getOpposite(), oppHalf,
+                    net.minecraft.world.level.block.state.properties.StairsShape.STRAIGHT,
+                    secTop, secBottom, secSide, secTint
+            );
+        }
+    }
+
+    private void emitCombinedSlab(
+            QuadEmitter emitter, BlockAndTintGetter blockView, BlockPos pos, RandomSource random
+    ) {
+        Block bottomBase = Blocks.OAK_SLAB;
+        Block topBase = Blocks.STONE_BRICK_SLAB;
+
+        if (blockView.getBlockEntityRenderData(pos) instanceof CombinedBlockEntity.RenderData data) {
+            bottomBase = data.primaryBlock();
+            topBase = data.secondaryBlock();
+        }
+
+        BlockStateModel bottomModel = Minecraft.getInstance()
+                .getModelManager().getBlockStateModelSet().get(bottomBase.defaultBlockState());
+        RampMeshBuilder.emitHalfSlab(
+                emitter, 0.0f, 0.5f,
+                getSpriteForFace(bottomModel, Direction.UP, random),
+                getSpriteForFace(bottomModel, Direction.DOWN, random),
+                getSpriteForFace(bottomModel, Direction.NORTH, random),
+                (bottomBase == Blocks.GRASS_BLOCK) ? 0 : -1
+        );
+
+        BlockStateModel topModel = Minecraft.getInstance()
+                .getModelManager().getBlockStateModelSet().get(topBase.defaultBlockState());
+        RampMeshBuilder.emitHalfSlab(
+                emitter, 0.5f, 1.0f,
+                getSpriteForFace(topModel, Direction.UP, random),
+                getSpriteForFace(topModel, Direction.DOWN, random),
+                getSpriteForFace(topModel, Direction.NORTH, random),
+                (topBase == Blocks.GRASS_BLOCK) ? 0 : -1
+        );
+    }
+
 
 }

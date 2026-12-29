@@ -218,6 +218,19 @@ public class RampDataGenerator implements DataGeneratorEntrypoint {
                                     .define('#', base)
                                     .unlockedBy(getHasName(base), has(base))
                                     .save(this.output);
+                            case "ramp_pane" -> shaped(RecipeCategory.BUILDING_BLOCKS, ramp, 12)
+                                    .pattern("#  ")
+                                    .pattern(" # ")
+                                    .pattern("  #")
+                                    .define('#', base)
+                                    .unlockedBy(getHasName(base), has(base))
+                                    .save(this.output);
+                            case "gable_pane" -> shaped(RecipeCategory.BUILDING_BLOCKS, ramp, 12)
+                                    .pattern(" # ")
+                                    .pattern("# #")
+                                    .define('#', base)
+                                    .unlockedBy(getHasName(base), has(base))
+                                    .save(this.output);
                             default -> shaped(RecipeCategory.BUILDING_BLOCKS, ramp, 6)
                                     .pattern("#  ")
                                     .pattern("## ")

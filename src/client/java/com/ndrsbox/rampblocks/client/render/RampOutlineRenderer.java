@@ -56,6 +56,15 @@ public final class RampOutlineRenderer {
                         state.getValue(com.ndrsbox.rampblocks.block.HalfVerticalRampBlock.MIRRORED),
                         color, width
                 );
+            }else if (block instanceof com.ndrsbox.rampblocks.block.RampPaneBlock) {
+                Direction facing = state.getValue(com.ndrsbox.rampblocks.block.RampPaneBlock.FACING).getOpposite();
+                boolean flipY = state.getValue(com.ndrsbox.rampblocks.block.RampPaneBlock.HALF) == Half.TOP;
+                drawRampPaneEdges(pose, consumer, facing, flipY, color, width);
+            } else if (block instanceof com.ndrsbox.rampblocks.block.GablePaneBlock) {
+                Direction facing = state.getValue(com.ndrsbox.rampblocks.block.GablePaneBlock.FACING).getOpposite();
+                boolean flipY = state.getValue(com.ndrsbox.rampblocks.block.GablePaneBlock.HALF) == Half.TOP;
+                boolean mirrored = state.getValue(com.ndrsbox.rampblocks.block.GablePaneBlock.MIRRORED);
+                drawGablePaneEdges(pose, consumer, facing, flipY, mirrored, color, width);
             }
         });
     }
@@ -237,6 +246,47 @@ public final class RampOutlineRenderer {
         }
     }
 
+    private static void drawRampPaneEdges(
+            PoseStack.Pose pose, VertexConsumer consumer,
+            Direction facing, boolean flipY, int color, float width
+    ) {
+        float t = 0.125f;
+        // Outer sloped perimeter (0,0,0) -> (0,1,1)
+        line(pose, consumer, facing, flipY, false, color, width, 0, 0, 0, 1, 0, 0);
+        line(pose, consumer, facing, flipY, false, color, width, 1, 0, 0, 1, 1, 1);
+        line(pose, consumer, facing, flipY, false, color, width, 1, 1, 1, 0, 1, 1);
+        line(pose, consumer, facing, flipY, false, color, width, 0, 1, 1, 0, 0, 0);
+        // Inner underside sloped perimeter
+        line(pose, consumer, facing, flipY, false, color, width, 0, 0, t,     1, 0, t);
+        line(pose, consumer, facing, flipY, false, color, width, 1, 0, t,     1, 1 - t, 1);
+        line(pose, consumer, facing, flipY, false, color, width, 1, 1 - t, 1, 0, 1 - t, 1);
+        line(pose, consumer, facing, flipY, false, color, width, 0, 1 - t, 1, 0, 0, t);
+        // Flush bottom & top end-cap edges
+        line(pose, consumer, facing, flipY, false, color, width, 0, 0, 0, 0, 0, t);
+        line(pose, consumer, facing, flipY, false, color, width, 1, 0, 0, 1, 0, t);
+        line(pose, consumer, facing, flipY, false, color, width, 0, 1, 1, 0, 1 - t, 1);
+        line(pose, consumer, facing, flipY, false, color, width, 1, 1, 1, 1, 1 - t, 1);
+    }
+
+
+    private static void drawGablePaneEdges(
+            PoseStack.Pose pose, VertexConsumer consumer,
+            Direction facing, boolean flipY, boolean mirrored, int color, float width
+    ) {
+        float z0 = 0.4375f, z1 = 0.5625f;
+        // Front triangle (z0)
+        line(pose, consumer, facing, flipY, mirrored, color, width, 0, 0, z0, 1, 0, z0);
+        line(pose, consumer, facing, flipY, mirrored, color, width, 1, 0, z0, 1, 1, z0);
+        line(pose, consumer, facing, flipY, mirrored, color, width, 1, 1, z0, 0, 0, z0);
+        // Back triangle (z1)
+        line(pose, consumer, facing, flipY, mirrored, color, width, 0, 0, z1, 1, 0, z1);
+        line(pose, consumer, facing, flipY, mirrored, color, width, 1, 0, z1, 1, 1, z1);
+        line(pose, consumer, facing, flipY, mirrored, color, width, 1, 1, z1, 0, 0, z1);
+        // 3 corner thickness edges
+        line(pose, consumer, facing, flipY, mirrored, color, width, 0, 0, z0, 0, 0, z1);
+        line(pose, consumer, facing, flipY, mirrored, color, width, 1, 0, z0, 1, 0, z1);
+        line(pose, consumer, facing, flipY, mirrored, color, width, 1, 1, z0, 1, 1, z1);
+    }
 
     private static void line(
             PoseStack.Pose pose, VertexConsumer consumer,

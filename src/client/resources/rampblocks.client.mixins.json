@@ -3,7 +3,8 @@
 	"package": "com.ndrsbox.rampblocks.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
-		"LevelRendererMixin"
+		"LevelRendererMixin",
+		"CreativeModeInventoryScreenMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

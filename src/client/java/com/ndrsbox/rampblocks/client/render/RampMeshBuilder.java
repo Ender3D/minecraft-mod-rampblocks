@@ -6,10 +6,13 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.block.state.properties.StairsShape;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 
 public final class RampMeshBuilder {
 
     private RampMeshBuilder() {}
+
+    private static boolean translucentPass = false;
 
     public static void emitRamp(
             QuadEmitter emitter, Direction facing, Half half, StairsShape shape,
@@ -20,48 +23,39 @@ public final class RampMeshBuilder {
         boolean flipY = (half == Half.TOP);
         boolean mirrorX = (shape == StairsShape.INNER_RIGHT || shape == StairsShape.OUTER_RIGHT);
 
-        // Full bottom base (Y = 0 before flipY)
         emitQuad(emitter, canonical, flipY, mirrorX, bottomSprite, Direction.DOWN, tintIndex, false,
                 0, 0, 1,  0, 0, 0,  1, 0, 0,  1, 0, 1);
 
         switch (shape) {
             case STRAIGHT -> {
-                // Back wall (Z = 1)
                 emitQuad(emitter, canonical, flipY, mirrorX, sideSprite, Direction.SOUTH, tintIndex, true,
                         0, 1, 1,  0, 0, 1,  1, 0, 1,  1, 1, 1);
-                // Sloped top surface
                 emitQuad(emitter, canonical, flipY, mirrorX, topSprite, Direction.UP, tintIndex, false,
                         0, 0, 0,  0, 1, 1,  1, 1, 1,  1, 0, 0);
-                // West & East triangular side walls
                 emitTri(emitter, canonical, flipY, mirrorX, sideSprite, Direction.WEST, tintIndex, true,
                         0, 0, 0,  0, 0, 1,  0, 1, 1);
                 emitTri(emitter, canonical, flipY, mirrorX, sideSprite, Direction.EAST, tintIndex, true,
                         1, 1, 1,  1, 0, 1,  1, 0, 0);
             }
             case OUTER_LEFT, OUTER_RIGHT -> {
-                // Back wall (Z = 1) & East wall (X = 1)
                 emitTri(emitter, canonical, flipY, mirrorX, sideSprite, Direction.SOUTH, tintIndex, true,
                         0, 0, 1,  1, 0, 1,  1, 1, 1);
                 emitTri(emitter, canonical, flipY, mirrorX, sideSprite, Direction.EAST, tintIndex, true,
                         1, 1, 1,  1, 0, 1,  1, 0, 0);
-                // Two sloped outer-corner triangles
                 emitTri(emitter, canonical, flipY, mirrorX, topSprite, Direction.UP, tintIndex, false,
                         0, 0, 0,  0, 0, 1,  1, 1, 1);
                 emitTri(emitter, canonical, flipY, mirrorX, topSprite, Direction.UP, tintIndex, false,
                         0, 0, 0,  1, 1, 1,  1, 0, 0);
             }
             case INNER_LEFT, INNER_RIGHT -> {
-                // Full Back wall (Z = 1) & full East wall (X = 1)
                 emitQuad(emitter, canonical, flipY, mirrorX, sideSprite, Direction.SOUTH, tintIndex, true,
                         0, 1, 1,  0, 0, 1,  1, 0, 1,  1, 1, 1);
                 emitQuad(emitter, canonical, flipY, mirrorX, sideSprite, Direction.EAST, tintIndex, true,
                         1, 1, 1,  1, 0, 1,  1, 0, 0,  1, 1, 0);
-                // West & North side triangles
                 emitTri(emitter, canonical, flipY, mirrorX, sideSprite, Direction.WEST, tintIndex, true,
                         0, 0, 0,  0, 0, 1,  0, 1, 1);
                 emitTri(emitter, canonical, flipY, mirrorX, sideSprite, Direction.NORTH, tintIndex, true,
                         1, 1, 0,  1, 0, 0,  0, 0, 0);
-                // Two sloped inner-valley triangles
                 emitTri(emitter, canonical, flipY, mirrorX, topSprite, Direction.UP, tintIndex, false,
                         0, 0, 0,  0, 1, 1,  1, 1, 1);
                 emitTri(emitter, canonical, flipY, mirrorX, topSprite, Direction.UP, tintIndex, false,
@@ -106,27 +100,22 @@ public final class RampMeshBuilder {
         emitTri(emitter, Direction.NORTH, flipY, false, sideSprite, Direction.SOUTH, tintIndex, true, 1, 0, 1,  0.5f, 1, 0.5f,  0, 0, 1);
         emitTri(emitter, Direction.NORTH, flipY, false, sideSprite, Direction.WEST,  tintIndex, true, 0, 0, 1,  0.5f, 1, 0.5f,  0, 0, 0);
     }
-
     public static void emitRidgeRamp(
             QuadEmitter emitter, Direction facing, Half half,
             TextureAtlasSprite topSprite, TextureAtlasSprite bottomSprite, TextureAtlasSprite sideSprite,
             int tintIndex
     ) {
         boolean flipY = (half == Half.TOP);
-        // Canonical Z-axis ridge: flat ends at Z = 0 (North) and Z = 1 (South), sloped sides facing West and East
         Direction dir = (facing.getAxis() == Direction.Axis.X) ? Direction.EAST : Direction.NORTH;
 
-        // Full base (bottom when BOTTOM, top when TOP)
         emitQuad(emitter, dir, flipY, false, flipY ? topSprite : bottomSprite, Direction.DOWN, tintIndex, false,
                 0, 0, 1,  0, 0, 0,  1, 0, 0,  1, 0, 1);
 
-        // Front (Z = 0) and Back (Z = 1) flat triangular gable ends with planar UVs
         emitTri(emitter, dir, flipY, false, sideSprite, Direction.NORTH, tintIndex, true,
                 0, 0, 0,  0.5f, 1, 0,  1, 0, 0);
         emitTri(emitter, dir, flipY, false, sideSprite, Direction.SOUTH, tintIndex, true,
                 1, 0, 1,  0.5f, 1, 1,  0, 0, 1);
 
-        // Left (West, X = 0 -> 0.5) and Right (East, X = 1 -> 0.5) sloped roof faces
         emitQuad(emitter, dir, flipY, false, topSprite, Direction.UP, tintIndex, false,
                 0, 0, 1,  0.5f, 1, 1,  0.5f, 1, 0,  0, 0, 0);
         emitQuad(emitter, dir, flipY, false, topSprite, Direction.UP, tintIndex, false,
@@ -144,7 +133,6 @@ public final class RampMeshBuilder {
         float yLow = (part == GentleRampBlock.Part.UPPER) ? 0.5f : 0.0f;
         float yHigh = yLow + 0.5f;
 
-        // Bottom base (Y = 0)
         emitQuad(emitter, canonical, flipY, mirrorX, bottomSprite, Direction.DOWN, tintIndex, false,
                 0, 0, 1,  0, 0, 0,  1, 0, 0,  1, 0, 1);
 
@@ -172,37 +160,31 @@ public final class RampMeshBuilder {
                 }
             }
             case OUTER_LEFT, OUTER_RIGHT -> {
-                // Exposed front walls if UPPER (Z = 0 and X = 0)
                 if (yLow > 0.0f) {
                     emitQuad(emitter, canonical, flipY, mirrorX, sideSprite, Direction.NORTH, tintIndex, true,
                             1, yLow, 0,  1, 0, 0,  0, 0, 0,  0, yLow, 0);
                     emitQuad(emitter, canonical, flipY, mirrorX, sideSprite, Direction.WEST, tintIndex, true,
                             0, yLow, 0,  0, 0, 0,  0, 0, 1,  0, yLow, 1);
-                    // Back (Z = 1) and East (X = 1) trapezoids
                     emitQuad(emitter, canonical, flipY, mirrorX, sideSprite, Direction.SOUTH, tintIndex, true,
                             0, yLow, 1,  0, 0, 1,  1, 0, 1,  1, yHigh, 1);
                     emitQuad(emitter, canonical, flipY, mirrorX, sideSprite, Direction.EAST, tintIndex, true,
                             1, yHigh, 1,  1, 0, 1,  1, 0, 0,  1, yLow, 0);
                 } else {
-                    // Back (Z = 1) and East (X = 1) triangles
                     emitTri(emitter, canonical, flipY, mirrorX, sideSprite, Direction.SOUTH, tintIndex, true,
                             0, 0, 1,  1, 0, 1,  1, yHigh, 1);
                     emitTri(emitter, canonical, flipY, mirrorX, sideSprite, Direction.EAST, tintIndex, true,
                             1, yHigh, 1,  1, 0, 1,  1, 0, 0);
                 }
-                // Two sloped outer-corner triangles meeting at peak (1, yHigh, 1)
                 emitTri(emitter, canonical, flipY, mirrorX, topSprite, Direction.UP, tintIndex, false,
                         0, yLow, 0,  0, yLow, 1,  1, yHigh, 1);
                 emitTri(emitter, canonical, flipY, mirrorX, topSprite, Direction.UP, tintIndex, false,
                         0, yLow, 0,  1, yHigh, 1,  1, yLow, 0);
             }
             case INNER_LEFT, INNER_RIGHT -> {
-                // Full back wall (Z = 1) and full east wall (X = 1) up to yHigh
                 emitQuad(emitter, canonical, flipY, mirrorX, sideSprite, Direction.SOUTH, tintIndex, true,
                         0, yHigh, 1,  0, 0, 1,  1, 0, 1,  1, yHigh, 1);
                 emitQuad(emitter, canonical, flipY, mirrorX, sideSprite, Direction.EAST, tintIndex, true,
                         1, yHigh, 1,  1, 0, 1,  1, 0, 0,  1, yHigh, 0);
-                // West (X = 0) and North (Z = 0) side walls
                 if (yLow > 0.0f) {
                     emitQuad(emitter, canonical, flipY, mirrorX, sideSprite, Direction.WEST, tintIndex, true,
                             0, yLow, 0,  0, 0, 0,  0, 0, 1,  0, yHigh, 1);
@@ -214,7 +196,6 @@ public final class RampMeshBuilder {
                     emitTri(emitter, canonical, flipY, mirrorX, sideSprite, Direction.NORTH, tintIndex, true,
                             1, yHigh, 0,  1, 0, 0,  0, 0, 0);
                 }
-                // Two sloped inner-valley triangles meeting at low point (0, yLow, 0)
                 emitTri(emitter, canonical, flipY, mirrorX, topSprite, Direction.UP, tintIndex, false,
                         0, yLow, 0,  0, yHigh, 1,  1, yHigh, 1);
                 emitTri(emitter, canonical, flipY, mirrorX, topSprite, Direction.UP, tintIndex, false,
@@ -246,36 +227,86 @@ public final class RampMeshBuilder {
             int tintIndex
     ) {
         if (!mirrored) {
-            // Triangle: (1, 1), (1, 0), (0.5, 0.5)
             emitTri(emitter, facing, false, false, topSprite, Direction.UP, tintIndex, false,
                     1, 1, 1,  1, 1, 0,  0.5f, 1, 0.5f);
             emitTri(emitter, facing, false, false, bottomSprite, Direction.DOWN, tintIndex, false,
                     1, 0, 1,  0.5f, 0, 0.5f,  1, 0, 0);
-            // Full East wall (X = 1, Z: 0..1)
             emitQuad(emitter, facing, false, false, sideSprite, Direction.EAST, tintIndex, true,
                     1, 1, 1,  1, 0, 1,  1, 0, 0,  1, 1, 0);
-            // Perpendicular cut from (0.5, y, 0.5) to (1, y, 1)
             emitQuad(emitter, facing, false, false, sideSprite, Direction.SOUTH, tintIndex, false,
                     0.5f, 1, 0.5f,  0.5f, 0, 0.5f,  1, 0, 1,  1, 1, 1);
-            // 45-degree diagonal from (1, y, 0) to (0.5, y, 0.5)
             emitQuad(emitter, facing, false, false, sideSprite, Direction.NORTH, tintIndex, false,
                     1, 1, 0,  1, 0, 0,  0.5f, 0, 0.5f,  0.5f, 1, 0.5f);
         } else {
-            // Triangle: (1, 1), (0.5, 0.5), (0, 1)
             emitTri(emitter, facing, false, false, topSprite, Direction.UP, tintIndex, false,
                     1, 1, 1,  0.5f, 1, 0.5f,  0, 1, 1);
             emitTri(emitter, facing, false, false, bottomSprite, Direction.DOWN, tintIndex, false,
                     1, 0, 1,  0, 0, 1,  0.5f, 0, 0.5f);
-            // Full South wall (Z = 1, X: 0..1)
             emitQuad(emitter, facing, false, false, sideSprite, Direction.SOUTH, tintIndex, true,
                     0, 1, 1,  0, 0, 1,  1, 0, 1,  1, 1, 1);
-            // Perpendicular cut from (1, y, 1) to (0.5, y, 0.5)
             emitQuad(emitter, facing, false, false, sideSprite, Direction.EAST, tintIndex, false,
                     1, 1, 1,  1, 0, 1,  0.5f, 0, 0.5f,  0.5f, 1, 0.5f);
-            // 45-degree diagonal from (0.5, y, 0.5) to (0, y, 1)
             emitQuad(emitter, facing, false, false, sideSprite, Direction.WEST, tintIndex, false,
                     0.5f, 1, 0.5f,  0.5f, 0, 0.5f,  0, 0, 1,  0, 1, 1);
         }
+    }
+    public static void emitRampPane(
+            QuadEmitter emitter, Direction facing, Half half,
+            TextureAtlasSprite topSprite, TextureAtlasSprite sideSprite, int tintIndex
+    ) {
+        translucentPass = true;
+        Direction canonical = facing.getOpposite();
+        boolean flipY = (half == Half.TOP);
+        float t = 0.125f; // 2px thickness offset inward from the outer 45-degree slope
+
+        // 1. Outer sloped glass face — runs corner-to-corner (0,0,0) -> (0,1,1) to meet adjacent rows seamlessly!
+        emitQuad(emitter, canonical, flipY, false, topSprite, Direction.UP, tintIndex, false,
+                0, 0, 0,  0, 1, 1,  1, 1, 1,  1, 0, 0);
+
+        // 2. Inner underside sloped glass face — offset inward by t
+        emitQuad(emitter, canonical, flipY, false, topSprite, Direction.DOWN, tintIndex, false,
+                0, 0, t,  1, 0, t,  1, 1 - t, 1,  0, 1 - t, 1);
+
+        // 3. Flush bottom rim (y = 0, z: 0 -> t) & flush top back rim (z = 1, y: 1 - t -> 1)
+        emitQuad(emitter, canonical, flipY, false, sideSprite, Direction.DOWN, tintIndex, false,
+                0, 0, t,  0, 0, 0,  1, 0, 0,  1, 0, t);
+        emitQuad(emitter, canonical, flipY, false, sideSprite, Direction.SOUTH, tintIndex, false,
+                0, 1, 1,  0, 1 - t, 1,  1, 1 - t, 1,  1, 1, 1);
+
+        // 4. West & East side rims (2 quads each so the 45-degree cross-section is airtight)
+        emitTri(emitter, canonical, flipY, false, sideSprite, Direction.WEST, tintIndex, false,
+                0, 0, 0,  0, 0, t,  0, 1 - t, 1);
+        emitTri(emitter, canonical, flipY, false, sideSprite, Direction.WEST, tintIndex, false,
+                0, 0, 0,  0, 1 - t, 1,  0, 1, 1);
+
+        emitTri(emitter, canonical, flipY, false, sideSprite, Direction.EAST, tintIndex, false,
+                1, 1 - t, 1,  1, 0, t,  1, 0, 0);
+        emitTri(emitter, canonical, flipY, false, sideSprite, Direction.EAST, tintIndex, false,
+                1, 1, 1,  1, 1 - t, 1,  1, 0, 0);
+
+        translucentPass = false;
+    }
+
+    public static void emitGablePane(
+            QuadEmitter emitter, Direction facing, Half half, boolean mirrored,
+            TextureAtlasSprite topSprite, TextureAtlasSprite sideSprite, int tintIndex
+    ) {
+        translucentPass = true;
+        Direction canonical = facing.getOpposite();
+        boolean flipY = (half == Half.TOP);
+        float z0 = 0.4375f, z1 = 0.5625f;
+
+        emitTri(emitter, canonical, flipY, mirrored, topSprite, Direction.NORTH, tintIndex, true,
+                1, 1, z0,  1, 0, z0,  0, 0, z0);
+        emitTri(emitter, canonical, flipY, mirrored, topSprite, Direction.SOUTH, tintIndex, true,
+                0, 0, z1,  1, 0, z1,  1, 1, z1);
+        emitQuad(emitter, canonical, flipY, mirrored, sideSprite, Direction.DOWN, tintIndex, false,
+                0, 0, z1,  0, 0, z0,  1, 0, z0,  1, 0, z1);
+        emitQuad(emitter, canonical, flipY, mirrored, sideSprite, Direction.EAST, tintIndex, false,
+                1, 1, z1,  1, 0, z1,  1, 0, z0,  1, 1, z0);
+        emitQuad(emitter, canonical, flipY, mirrored, sideSprite, Direction.UP, tintIndex, false,
+                0, 0, z0,  0, 0, z1,  1, 1, z1,  1, 1, z0);
+        translucentPass = false;
     }
 
     public static void emitQuarterRamp(
@@ -288,22 +319,36 @@ public final class RampMeshBuilder {
         float z0 = mirrored ? 0.0f : 0.5f;
         float z1 = mirrored ? 0.5f : 1.0f;
 
-        // 0.5-deep bottom base
         emitQuad(emitter, canonical, flipY, false, bottomSprite, Direction.DOWN, tintIndex, false,
                 0, 0, z1,  0, 0, z0,  1, 0, z0,  1, 0, z1);
-        // 0.5-tall back wall (at z1)
         emitQuad(emitter, canonical, flipY, false, sideSprite, Direction.SOUTH, tintIndex, true,
                 0, 0.5f, z1,  0, 0, z1,  1, 0, z1,  1, 0.5f, z1);
-        // 45-degree sloped face (from z0, y=0 to z1, y=0.5)
         emitQuad(emitter, canonical, flipY, false, topSprite, Direction.UP, tintIndex, false,
                 0, 0, z0,  0, 0.5f, z1,  1, 0.5f, z1,  1, 0, z0);
-        // West & East 0.5 x 0.5 side triangles
         emitTri(emitter, canonical, flipY, false, sideSprite, Direction.WEST, tintIndex, true,
                 0, 0, z0,  0, 0, z1,  0, 0.5f, z1);
         emitTri(emitter, canonical, flipY, false, sideSprite, Direction.EAST, tintIndex, true,
                 1, 0.5f, z1,  1, 0, z1,  1, 0, z0);
     }
 
+    public static void emitHalfSlab(
+            QuadEmitter emitter, float y0, float y1,
+            TextureAtlasSprite topSprite, TextureAtlasSprite bottomSprite, TextureAtlasSprite sideSprite,
+            int tintIndex
+    ) {
+        emitQuad(emitter, Direction.NORTH, false, false, topSprite, Direction.UP, tintIndex, false,
+                0, y1, 0,  0, y1, 1,  1, y1, 1,  1, y1, 0);
+        emitQuad(emitter, Direction.NORTH, false, false, bottomSprite, Direction.DOWN, tintIndex, false,
+                0, y0, 1,  0, y0, 0,  1, y0, 0,  1, y0, 1);
+        emitQuad(emitter, Direction.NORTH, false, false, sideSprite, Direction.NORTH, tintIndex, false,
+                1, y1, 0,  1, y0, 0,  0, y0, 0,  0, y1, 0);
+        emitQuad(emitter, Direction.NORTH, false, false, sideSprite, Direction.SOUTH, tintIndex, false,
+                0, y1, 1,  0, y0, 1,  1, y0, 1,  1, y1, 1);
+        emitQuad(emitter, Direction.NORTH, false, false, sideSprite, Direction.WEST, tintIndex, false,
+                0, y1, 0,  0, y0, 0,  0, y0, 1,  0, y1, 1);
+        emitQuad(emitter, Direction.NORTH, false, false, sideSprite, Direction.EAST, tintIndex, false,
+                1, y1, 1,  1, y0, 1,  1, y0, 0,  1, y1, 0);
+    }
     private static void emitQuad(
             QuadEmitter e, Direction dir, boolean flipY, boolean mirrorX,
             TextureAtlasSprite sprite, Direction cull, int tint, boolean planarSideUV,
@@ -331,10 +376,12 @@ public final class RampMeshBuilder {
         for (int i = 0; i < 4; i++) {
             putVertex(e, i, pts[i], raw[i], cull, flipY, planarSideUV, defU[i], defV[i], sprite, n);
         }
-        e.nominalFace(shadedFace).color(-1, -1, -1, -1).tintIndex(tint).emit();
         Direction worldCull = isFullSquare(pts) ? transformDirection(cull, dir, flipY, mirrorX) : null;
+        //e.material(activeMaterial).cullFace(worldCull).nominalFace(shadedFace).color(-1, -1, -1, -1).tintIndex(tint).emit();
+        if (translucentPass) {
+            e.chunkLayer(ChunkSectionLayer.TRANSLUCENT);
+        }
         e.cullFace(worldCull).nominalFace(shadedFace).color(-1, -1, -1, -1).tintIndex(tint).emit();
-
     }
 
     private static void emitTri(
@@ -361,6 +408,10 @@ public final class RampMeshBuilder {
             putVertex(e, i, pts[i], raw[i], cull, flipY, planarSideUV, defU[i], defV[i], sprite, n);
         }
         putVertex(e, 3, pts[2], raw[2], cull, flipY, planarSideUV, defU[2], defV[2], sprite, n);
+        //e.material(activeMaterial).nominalFace(shadedFace).color(-1, -1, -1, -1).tintIndex(tint).emit();
+        if (translucentPass) {
+            e.chunkLayer(ChunkSectionLayer.TRANSLUCENT);
+        }
         e.nominalFace(shadedFace).color(-1, -1, -1, -1).tintIndex(tint).emit();
     }
 
@@ -435,10 +486,11 @@ public final class RampMeshBuilder {
         boolean fullX = (maxX - minX) > 0.999f;
         boolean fullY = (maxY - minY) > 0.999f;
         boolean fullZ = (maxZ - minZ) > 0.999f;
-        // True only when two axes span 0.0 -> 1.0 and the third axis is flat on the block boundary (0.0 or 1.0)
-        return (fullX && fullY && (minZ < 0.001f || maxZ > 0.999f))
-                || (fullX && fullZ && (minY < 0.001f || maxY > 0.999f))
-                || (fullY && fullZ && (minX < 0.001f || maxX > 0.999f));
+        boolean flatX = (maxX - minX) < 0.001f && (minX < 0.001f || maxX > 0.999f);
+        boolean flatY = (maxY - minY) < 0.001f && (minY < 0.001f || maxY > 0.999f);
+        boolean flatZ = (maxZ - minZ) < 0.001f && (minZ < 0.001f || maxZ > 0.999f);
+        return (fullX && fullY && flatZ)
+                || (fullX && fullZ && flatY)
+                || (fullY && fullZ && flatX);
     }
-
 }

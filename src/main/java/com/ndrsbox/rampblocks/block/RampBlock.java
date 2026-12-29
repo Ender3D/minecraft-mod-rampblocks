@@ -3,6 +3,7 @@ package com.ndrsbox.rampblocks.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
@@ -48,6 +49,48 @@ public class RampBlock extends Block implements SimpleWaterloggedBlock {
 
     public Block getBaseBlock() {
         return this.baseBlock;
+    }
+
+    @Override
+    protected net.minecraft.world.InteractionResult useItemOn(
+            ItemStack stack, BlockState state, net.minecraft.world.level.Level level, BlockPos pos,
+            net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand,
+            net.minecraft.world.phys.BlockHitResult hit
+    ) {
+        if (stack.getItem() instanceof net.minecraft.world.item.BlockItem bi) {
+            Block heldBlock = bi.getBlock();
+            Block secondaryBase = null;
+            boolean secondaryIsPane = false;
+
+            if (heldBlock instanceof RampBlock otherRamp && otherRamp.getBaseBlock() != this.baseBlock) {
+                secondaryBase = otherRamp.getBaseBlock();
+            } else if (heldBlock instanceof GablePaneBlock gablePane) {
+                secondaryBase = gablePane.getBaseBlock();
+                secondaryIsPane = true;
+            }
+
+            if (secondaryBase != null) {
+                if (!level.isClientSide()) {
+                    Block targetCombined = secondaryIsPane
+                            ? com.ndrsbox.rampblocks.registry.RampRegistry.COMBINED_GLASS_RAMP_BLOCK
+                            : com.ndrsbox.rampblocks.registry.RampRegistry.COMBINED_RAMP_BLOCK;
+
+                    BlockState combinedState = targetCombined.defaultBlockState()
+                            .setValue(CombinedRampBlock.FACING, state.getValue(FACING))
+                            .setValue(CombinedRampBlock.HALF, state.getValue(HALF));
+
+                    level.setBlock(pos, combinedState, Block.UPDATE_ALL);
+                    if (level.getBlockEntity(pos) instanceof com.ndrsbox.rampblocks.block.entity.CombinedBlockEntity be) {
+                        be.setMaterials(this.baseBlock, secondaryBase, secondaryIsPane);
+                    }
+                    if (!player.isCreative()) {
+                        stack.shrink(1);
+                    }
+                }
+                return net.minecraft.world.InteractionResult.SUCCESS;
+            }
+        }
+        return super.useItemOn(stack, state, level, pos, player, hand, hit);
     }
 
     @Override

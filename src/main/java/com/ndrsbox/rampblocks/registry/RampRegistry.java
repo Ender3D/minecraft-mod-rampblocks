@@ -43,20 +43,15 @@ public final class RampRegistry {
     private static final List<RampEntry> ENTRIES = new ArrayList<>();
     private static final Map<Block, RampEntry> BY_RAMP_BLOCK = new LinkedHashMap<>();
 
+    public static Block COMBINED_RAMP_BLOCK;
+    public static Block COMBINED_GLASS_RAMP_BLOCK;
+    public static Block COMBINED_SLAB_BLOCK;
+    public static net.minecraft.world.level.block.entity.BlockEntityType COMBINED_BLOCK_ENTITY;
+
     public static final ResourceKey<CreativeModeTab> RAMP_TAB_KEY = ResourceKey.create(
             Registries.CREATIVE_MODE_TAB,
             Identifier.fromNamespaceAndPath(Rampblocks.MOD_ID, "ramp_blocks")
     );
-    public static final ResourceKey<CreativeModeTab> RAMP_SLOPES_TAB_KEY = ResourceKey.create(
-            Registries.CREATIVE_MODE_TAB,
-            Identifier.fromNamespaceAndPath(Rampblocks.MOD_ID, "ramp_slopes_walls")
-    );
-
-    public static final ResourceKey<CreativeModeTab> RAMP_CAPS_TAB_KEY = ResourceKey.create(
-            Registries.CREATIVE_MODE_TAB,
-            Identifier.fromNamespaceAndPath(Rampblocks.MOD_ID, "ramp_caps_spikes")
-    );
-
 
     // Add any vanilla blocks here that you do NOT want to generate ramps for
     private static final Set<Block> EXCLUDED_BLOCKS = Set.of(
@@ -77,15 +72,33 @@ public final class RampRegistry {
             Blocks.DRIED_GHAST
     );
 
+    private static boolean isGlassBlock(Block block) {
+        return block == Blocks.GLASS
+                || block == Blocks.TINTED_GLASS
+                || block instanceof net.minecraft.world.level.block.StainedGlassBlock;
+    }
+
     private RampRegistry() {}
 
     public static void registerAll() {
         // Snapshot vanilla blocks first to avoid ConcurrentModificationException while registering new ones
         List<Block> vanillaBlocks = new ArrayList<>();
+        List<Block> glassBlocks = new ArrayList<>();
+        /*
         for (Block block : BuiltInRegistries.BLOCK) {
             Identifier id = BuiltInRegistries.BLOCK.getKey(block);
             if ("minecraft".equals(id.getNamespace()) && isEligibleCubeBlock(block)) {
                 vanillaBlocks.add(block);
+            }
+        }*/
+        for (Block block : BuiltInRegistries.BLOCK) {
+            Identifier id = BuiltInRegistries.BLOCK.getKey(block);
+            if ("minecraft".equals(id.getNamespace())) {
+                if (isEligibleCubeBlock(block)) {
+                    vanillaBlocks.add(block);
+                } else if (isGlassBlock(block)) {
+                    glassBlocks.add(block);
+                }
             }
         }
 
@@ -109,17 +122,76 @@ public final class RampRegistry {
                     props -> new com.ndrsbox.rampblocks.block.HalfVerticalRampBlock(baseBlock, props));
         }
 
+        for (Block glassBlock : glassBlocks) {
+            Identifier baseId = BuiltInRegistries.BLOCK.getKey(glassBlock);
+            String path = baseId.getPath();
 
-        // Register dedicated Creative Mode Tab
-        // Tab 1: Original Ramp Blocks
-        registerTab(RAMP_TAB_KEY, "Ramp Blocks", Blocks.OAK_PLANKS, List.of("ramp"));
+            registerVariant(glassBlock, baseId, path + "_ramp_pane", "ramp_pane", " Ramp Pane",
+                    props -> new com.ndrsbox.rampblocks.block.RampPaneBlock(glassBlock, props));
+            registerVariant(glassBlock, baseId, path + "_gable_pane", "gable_pane", " Gable Pane",
+                    props -> new com.ndrsbox.rampblocks.block.GablePaneBlock(glassBlock, props));
+        }
 
-        // Tab 2: Gentle Ramps + Vertical Ramps (grouped by shape)
-        //registerTab(RAMP_SLOPES_TAB_KEY, "Ramp Slopes & Walls", Blocks.OAK_PLANKS, List.of("gentle_ramp", "vertical_ramp"));
-        registerTab(RAMP_SLOPES_TAB_KEY, "Ramp Slopes & Walls", Blocks.OAK_PLANKS, List.of("gentle_ramp", "vertical_ramp", "half_vertical_ramp"));
+        // Register dedicated Creative Mode Tab (grouped by material)
+        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, RAMP_TAB_KEY, FabricCreativeModeTab.builder()
+                .title(Component.literal("Ramp Blocks"))
+                .icon(() -> {
+                    RampEntry iconEntry = BY_RAMP_BLOCK.values().stream()
+                            .filter(e -> e.baseBlock() == Blocks.OAK_PLANKS && e.shapeType().equals("ramp"))
+                            .findFirst()
+                            .orElse(ENTRIES.getFirst());
+                    return new ItemStack(iconEntry.rampBlock());
+                })
+                .displayItems((params, output) -> {
+                    for (RampEntry entry : ENTRIES) {
+                        output.accept(entry.rampBlock());
+                    }
+                })
+                .build()
+        );
 
-        // Tab 3: Ridge Ramps + Pyramid Caps + Wall Spikes (grouped by shape)
-        registerTab(RAMP_CAPS_TAB_KEY, "Ramp Caps & Spikes", Blocks.STONE_BRICKS, List.of("ridge_ramp", "pyramid_ramp", "wall_spike"));
+        Identifier combinedRampId = Identifier.fromNamespaceAndPath(Rampblocks.MOD_ID, "combined_ramp");
+        COMBINED_RAMP_BLOCK = Registry.register(
+                BuiltInRegistries.BLOCK,
+                combinedRampId,
+                new com.ndrsbox.rampblocks.block.CombinedRampBlock(
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+                                .noOcclusion()
+                                .setId(ResourceKey.create(Registries.BLOCK, combinedRampId))
+                )
+        );
+
+        Identifier combinedGlassRampId = Identifier.fromNamespaceAndPath(Rampblocks.MOD_ID, "combined_glass_ramp");
+        COMBINED_GLASS_RAMP_BLOCK = Registry.register(
+                BuiltInRegistries.BLOCK,
+                combinedGlassRampId,
+                new com.ndrsbox.rampblocks.block.CombinedRampBlock(
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS)
+                                .noOcclusion()
+                                .setId(ResourceKey.create(Registries.BLOCK, combinedGlassRampId))
+                )
+        );
+
+        Identifier combinedSlabId = Identifier.fromNamespaceAndPath(Rampblocks.MOD_ID, "combined_slab");
+        COMBINED_SLAB_BLOCK = Registry.register(
+                BuiltInRegistries.BLOCK,
+                combinedSlabId,
+                new com.ndrsbox.rampblocks.block.CombinedSlabBlock(
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SLAB)
+                                .setId(ResourceKey.create(Registries.BLOCK, combinedSlabId))
+                )
+        );
+
+        COMBINED_BLOCK_ENTITY = Registry.register(
+                BuiltInRegistries.BLOCK_ENTITY_TYPE,
+                Identifier.fromNamespaceAndPath(Rampblocks.MOD_ID, "combined_block_entity"),
+                net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(
+                        com.ndrsbox.rampblocks.block.entity.CombinedBlockEntity::new,
+                        COMBINED_RAMP_BLOCK,
+                        COMBINED_SLAB_BLOCK,
+                        COMBINED_GLASS_RAMP_BLOCK
+                ).build()
+        );
 
     }
 
@@ -209,4 +281,9 @@ public final class RampRegistry {
     public static List<RampEntry> entries() {
         return Collections.unmodifiableList(ENTRIES);
     }
+
+    public static RampEntry getEntry(Block block) {
+        return BY_RAMP_BLOCK.get(block);
+    }
+
 }

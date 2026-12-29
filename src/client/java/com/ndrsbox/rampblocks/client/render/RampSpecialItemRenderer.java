@@ -63,9 +63,15 @@ public class RampSpecialItemRenderer implements NoDataSpecialModelRenderer {
                 ? (0xFF000000 | net.minecraft.world.level.GrassColor.getDefaultColor())
                 : -1;
 
-        collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(TextureAtlas.LOCATION_BLOCKS), (pose, consumer) -> {
+        var renderType = this.shape.endsWith("_pane")
+                ? RenderTypes.entityTranslucent(TextureAtlas.LOCATION_BLOCKS)
+                : RenderTypes.entityCutout(TextureAtlas.LOCATION_BLOCKS);
+
+        collector.submitCustomGeometry(poseStack, renderType, (pose, consumer) -> {
             Matrix4f mat = pose.pose();
             switch (this.shape) {
+                case "ramp_pane" -> emitRampPaneItem(consumer, mat, top, side, topColor, light, overlay);
+                case "gable_pane" -> emitGablePaneItem(consumer, mat, top, side, topColor, light, overlay);
                 case "pyramid_ramp" -> emitPyramidItem(consumer, mat, bottom, side, topColor, light, overlay);
                 case "gentle_ramp" -> emitGentleItem(consumer, mat, top, bottom, side, topColor, light, overlay);
                 case "half_vertical_ramp" -> emitHalfVerticalItem(consumer, mat, top, bottom, side, topColor, light, overlay);
@@ -96,8 +102,6 @@ public class RampSpecialItemRenderer implements NoDataSpecialModelRenderer {
                 default -> emitStandardItem(consumer, mat, top, bottom, side, topColor, light, overlay);
             }
         });
-
-
     }
 
     private static void emitStandardItem(
@@ -184,6 +188,36 @@ public class RampSpecialItemRenderer implements NoDataSpecialModelRenderer {
         quad(c, mat, side, -1, light, overlay, 0,0.5f,1, 1,0.5f, 0,0,1, 1,1, 0,0,0, 0,1, 0,0,0, 0,1, -1,0,0);
         quad(c, mat, side, -1, light, overlay, 1,0.5f,1, 0,0.5f, 1,0,0, 1,1, 1,0,1, 0,1, 1,0,1, 0,1, 1,0,0);
     }
+
+    private static void emitRampPaneItem(
+            VertexConsumer c, Matrix4f mat, TextureAtlasSprite top, TextureAtlasSprite side,
+            int topColor, int light, int overlay
+    ) {
+        float t = 0.125f;
+        // Top & bottom sloped glass faces
+        quad(c, mat, top, topColor, light, overlay, 0,1,1-t, 1,1, 0,t,0, 1,0, 1,t,0, 0,0, 1,1,1-t, 0,1, 0,0.7f,-0.7f);
+        quad(c, mat, top, topColor, light, overlay, 0,0,t, 0,1, 1,0,t, 1,1, 1,1-t,1, 1,0, 0,1-t,1, 0,0, 0,-0.7f,0.7f);
+        // Front, back, left & right 2px rims
+        quad(c, mat, side, -1, light, overlay, 1,t,0, 0,0, 1,0,t, 0,1, 0,0,t, 1,1, 0,t,0, 1,0, 0,-0.7f,-0.7f);
+        quad(c, mat, side, -1, light, overlay, 0,1,1-t, 0,0, 0,1-t,1, 0,1, 1,1-t,1, 1,1, 1,1,1-t, 1,0, 0,0.7f,0.7f);
+        quad(c, mat, side, -1, light, overlay, 0,t,0, 1,0, 0,0,t, 1,1, 0,1-t,1, 0,1, 0,1,1-t, 0,1, -1,0,0);
+        quad(c, mat, side, -1, light, overlay, 1,1,1-t, 0,0, 1,1-t,1, 0,1, 1,0,t, 1,1, 1,t,0, 1,0, 1,0,0);
+    }
+
+    private static void emitGablePaneItem(
+            VertexConsumer c, Matrix4f mat, TextureAtlasSprite top, TextureAtlasSprite side,
+            int topColor, int light, int overlay
+    ) {
+        float z0 = 0.4375f, z1 = 0.5625f;
+        // Front (z0) & back (z1) triangular glass faces
+        quad(c, mat, top, topColor, light, overlay, 1,1,z0, 0,0, 1,0,z0, 0,1, 0,0,z0, 1,1, 0,0,z0, 1,1, 0,0,-1);
+        quad(c, mat, top, topColor, light, overlay, 0,0,z1, 0,1, 1,0,z1, 1,1, 1,1,z1, 1,0, 1,1,z1, 1,0, 0,0,1);
+        // Bottom, vertical back, and 45-degree sloped glass edges
+        quad(c, mat, side, -1, light, overlay, 0,0,z1, 0,1, 1,0,z1, 1,1, 1,0,z0, 1,0, 0,0,z0, 0,0, 0,-1,0);
+        quad(c, mat, side, -1, light, overlay, 1,1,z1, 0,0, 1,0,z1, 0,1, 1,0,z0, 1,1, 1,1,z0, 1,0, 1,0,0);
+        quad(c, mat, side, -1, light, overlay, 0,0,z0, 1,0, 0,0,z1, 1,1, 1,1,z1, 0,1, 1,1,z0, 0,0, -0.7f,0.7f,0);
+    }
+
     public record Unbaked(Identifier blockId, String shape) implements SpecialModelRenderer.Unbaked<Void> {
         public static final MapCodec<Unbaked> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
                 Identifier.CODEC.fieldOf("block").forGetter(Unbaked::blockId),
