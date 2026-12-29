@@ -89,6 +89,10 @@ public class RampDataGenerator implements DataGeneratorEntrypoint {
                 String prettyBase = formatPath(entry.baseId().getPath());
                 builder.add(entry.rampBlock(), prettyBase + entry.labelSuffix());
             }
+            builder.add(RampRegistry.COMBINED_RAMP_BLOCK, "Combined Ramp");
+            builder.add(RampRegistry.COMBINED_GLASS_RAMP_BLOCK, "Combined Glass Ramp");
+            builder.add(RampRegistry.COMBINED_SLAB_BLOCK, "Combined Slab");
+            builder.add(RampRegistry.COMBINED_VERTICAL_RAMP_BLOCK, "Combined Vertical Ramp");
         }
 
         private static String formatPath(String path) {
@@ -149,6 +153,18 @@ public class RampDataGenerator implements DataGeneratorEntrypoint {
                         tag(tag).add(rampKey);
                     }
                 }
+            }
+            for (Block combined : List.of(
+                    RampRegistry.COMBINED_RAMP_BLOCK,
+                    RampRegistry.COMBINED_GLASS_RAMP_BLOCK,
+                    RampRegistry.COMBINED_SLAB_BLOCK,
+                    RampRegistry.COMBINED_VERTICAL_RAMP_BLOCK
+            )) {
+                var key = BuiltInRegistries.BLOCK.getResourceKey(combined).orElseThrow();
+                motionBlocking.add(key);
+                motionBlockingNoLeaves.add(key);
+                tag(BlockTags.MINEABLE_WITH_AXE).add(key);
+                tag(BlockTags.MINEABLE_WITH_PICKAXE).add(key);
             }
         }
     }
